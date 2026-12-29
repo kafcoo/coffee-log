@@ -1,0 +1,49 @@
+{
+ "min_hodnoceni": 3,
+ "recepty": {
+  "1": [
+   {
+    "kava_g": "15",
+    "voda_g": "240",
+    "mleti": "16",
+    "teplota_c": "90",
+    "otevreno": "2:00",
+    "overeno": false,
+    "hodnocenych": 0
+   }
+  ],
+  "2": [
+   {
+    "kava_g": "30",
+    "voda_g": "480",
+    "mleti": "17",
+    "teplota_c": "90",
+    "otevreno": "2:00",
+    "overeno": false,
+    "hodnocenych": 0
+   }
+  ]
+ },
+ "pokusy": [
+  {
+   "datum": "2026-12-16",
+   "kava": "Sakura (Kopi Bean)",
+   "porce": "1",
+   "kava_g": "15",
+   "voda_g": "240",
+   "mleti": "16",
+   "teplota_c": "~90",
+   "otevreno": "2:00",
+   "celkem": "",
+   "hodnoceni": "",
+   "chut": "jemná, ne kyselá",
+   "libilo": "příjemná vůně",
+   "nelibilo": "vodová",
+   "zmena": "zkusit mletí 15",
+   "chut_en": "delicate, not sour",
+   "libilo_en": "pleasant aroma",
+   "nelibilo_en": "watery",
+   "zmena_en": "try grind 15"
+  }
+ ]
+}

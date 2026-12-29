@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Kávový deník</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5h26L19 21v6h-6v-6z' fill='%237a3f1d'/%3E%3C/svg%3E">
+<style>
+:root {
+  --sklo: #e6eeee; --list: #f8fbfb; --text: #1d3236; --tlumeny: #4d666b;
+  --kava: #7a3f1d; --proud: #c98f55; --tresen: #a8203c; --linka: #bccdce;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+  color: var(--text); background: var(--sklo); line-height: 1.45;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --sklo: #14272b; --list: #1c3439; --text: #e3eeee; --tlumeny: #9fb8bb;
+    --kava: #b8703f; --proud: #dcae7c; --tresen: #ff8a9c; --linka: #365258; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.obal { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 4rem; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+h1 { font-size: 1.35rem; margin: 0; }
+h2 { font-size: 1.6rem; margin: 3rem 0 .9rem; line-height: 1.15; }
+h3 { font-size: 1.1rem; margin: 0; }
+p { margin: 0; }
+.jazyk, .porce { display: flex; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 44px; }
+button:focus-visible { outline: 3px solid var(--tresen); outline-offset: 2px; border-radius: 6px; }
+.jazyk button { padding: 0 .6rem; color: var(--tlumeny); }
+.jazyk button[aria-pressed=true] { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.porce { margin: 1.4rem 0 0; gap: 1.4rem; }
+.porce button { font-size: 1.6rem; font-weight: 700; padding: 0; color: var(--tlumeny); border-bottom: 4px solid transparent; }
+.porce button[aria-pressed=true] { color: var(--text); border-color: var(--kava); }
+.recept { padding: 1.3rem 0 .4rem; }
+.recept + .recept { border-top: 1px solid var(--linka); margin-top: 1.4rem; }
+.stav { color: var(--tlumeny); }
+.stav b { color: var(--tresen); }
+.pomer { font-size: clamp(2.6rem, 13vw, 4.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin: .35rem 0; }
+.nastaveni { font-size: 1.2rem; }
+/* Průběh přípravy: zavřený Switch se louhuje, po otevření protéká. */
+.prubeh { display: flex; height: 3.1rem; margin-top: 1.2rem; border-radius: 0 1.6rem 1.6rem 0; overflow: hidden; }
+.prubeh span { display: flex; align-items: center; padding: 0 .9rem; font-weight: 600; min-width: 0; }
+.louh { background: var(--kava); color: #fff; flex: 2; }
+.protek { background: linear-gradient(90deg, var(--proud), transparent); color: var(--text); flex: 1.3; border-left: 4px solid var(--tresen); }
+@media (prefers-color-scheme: dark) { .louh { background: #8a4c25; } .protek { background: linear-gradient(90deg, #8d6235, transparent); } }
+.casy { display: flex; color: var(--tlumeny); font-variant-numeric: tabular-nums; margin-top: .3rem; }
+.casy span:first-child { flex: 2; } .casy span:last-child { flex: 1.3; color: var(--tresen); font-weight: 700; }
+.priste { background: var(--list); border-left: 6px solid var(--tresen); padding: 1rem 1.1rem; margin-top: 2.2rem; }
+.priste strong { display: block; font-size: 1.3rem; }
+.pokus { padding: 1.1rem 0; border-top: 1px solid var(--linka); }
+.hlava { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.znamka { font-weight: 700; white-space: nowrap; }
+.znamka.bez { font-weight: 400; color: var(--tlumeny); }
+.pokus p { margin-top: .25rem; }
+dl { margin: .5rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .15rem .9rem; }
+dt { color: var(--tlumeny); } dd { margin: 0; }
+</style>
+</head>
+<body>
+<div class="obal">
+  <header>
+    <h1 id="titul"></h1>
+    <div class="jazyk" role="group" aria-label="Jazyk / Language">
+      <button data-jazyk="cs" lang="cs">Čeština</button><button data-jazyk="en" lang="en">English</button>
+    </div>
+  </header>
+  <main id="obsah" aria-live="polite"></main>
+</div>
+<script>
+const T = {
+  cs: { titul: "Kávový deník", porce: { 1: "1 porce", 2: "2 porce" }, vychozi: "Neověřený výchozí recept.",
+    malo: (n, m) => `Ohodnocené pokusy: ${n}\u00a0z\u00a0${m}.`, prumer: (z, n) => `Průměr ${z}/10, počet pokusů: ${n}.`,
+    voda: "voda", mleti: "Mletí", na: "na Timemore C5 Pro", louh: "Zavřený, louhuje se", protek: "Protéká",
+    otevrit: "otevřít", priste: "Příště", pokusy: "Pokusy", bez: "bez hodnocení", otevreno: "otevřeno", celkem: "celkem",
+    cca: "cca ", chut: "Chuť", libilo: "Líbilo se", nelibilo: "Nelíbilo se", zmena: "Příště",
+    chyba: "Data se nenačetla. Zkontroluj připojení a načti stránku znovu." },
+  en: { titul: "Coffee log", porce: { 1: "1 cup", 2: "2 cups" }, vychozi: "Untested starting recipe.",
+    malo: (n, m) => `Rated brews: ${n}\u00a0of\u00a0${m}.`, prumer: (z, n) => `Average ${z}/10, brews: ${n}.`,
+    voda: "water", mleti: "Grind", na: "on Timemore C5 Pro", louh: "Closed, steeping", protek: "Draining",
+    otevrit: "open", priste: "Next time", pokusy: "Brews", bez: "not rated", otevreno: "opened", celkem: "total",
+    cca: "about ", chut: "Taste", libilo: "Liked", nelibilo: "Disliked", zmena: "Next time",
+    chyba: "The data did not load. Check your connection and reload the page." },
+};
+const uloz = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const nacti = k => { try { return localStorage.getItem(k); } catch { return null; } };
+let jazyk = nacti("jazyk") || (/^(cs|sk)/.test(navigator.language) ? "cs" : "en");
+if (!T[jazyk]) jazyk = "cs";
+let porce = nacti("porce") === "2" ? "2" : "1";
+let data = null, chyba = false;
+
+function el(tag, trida, ...deti) {
+  const e = document.createElement(tag);
+  if (trida) e.className = trida;
+  e.append(...deti.filter(d => d !== "" && d != null));
+  return e;
+}
+const cislo = x => jazyk === "cs" ? String(x).replace(".", ",") : String(x);
+const teplota = x => cislo(x).replace("~", T[jazyk].cca) + "\u00a0°C";
+const datum = d => new Date(d + "T12:00").toLocaleDateString(jazyk === "cs" ? "cs-CZ" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+const text = (p, k) => p[jazyk === "en" ? k + "_en" : k];
+
+function recept(r) {
+  const t = T[jazyk];
+  const stav = r.overeno
+    ? el("p", "stav", t.prumer(cislo(r.prumer), r.pokusu) + " " + r.kavy.join(", "))
+    : el("p", "stav", el("b", "", t.vychozi), " " + t.malo(r.hodnocenych, data.min_hodnoceni));
+  return el("article", "recept", stav,
+    el("p", "pomer", `${cislo(r.kava_g)} g / ${cislo(r.voda_g)} g`),
+    el("p", "nastaveni", `${t.mleti} ${cislo(r.mleti)} ${t.na}, ${t.voda} ${teplota(r.teplota_c)}`),
+    el("div", "prubeh", el("span", "louh", t.louh), el("span", "protek", t.protek)),
+    el("div", "casy", el("span", "", "0:00"), el("span", "", `${r.otevreno} ${t.otevrit}`)));
+}
+function pokus(p) {
+  const t = T[jazyk];
+  const udaje = [p.kava_g && p.voda_g && `${cislo(p.kava_g)} g / ${cislo(p.voda_g)} g`,
+    p.mleti && `${t.mleti.toLowerCase()} ${cislo(p.mleti)}`, p.teplota_c && teplota(p.teplota_c),
+    p.otevreno && `${t.otevreno} ${p.otevreno}`, p.celkem && `${t.celkem} ${p.celkem}`].filter(Boolean).join(", ");
+  const dl = el("dl");
+  for (const k of ["chut", "libilo", "nelibilo", "zmena"])
+    if (text(p, k)) dl.append(el("dt", "", t[k]), el("dd", "", text(p, k)));
+  return el("article", "pokus",
+    el("div", "hlava", el("h3", "", p.kava),
+      el("span", p.hodnoceni ? "znamka" : "znamka bez", p.hodnoceni ? cislo(p.hodnoceni) + "/10" : t.bez)),
+    el("p", "stav", datum(p.datum)), el("p", "", udaje), dl);
+}
+function vykresli() {
+  const t = T[jazyk], obsah = document.getElementById("obsah");
+  document.documentElement.lang = jazyk;
+  document.title = document.getElementById("titul").textContent = t.titul;
+  document.querySelectorAll("[data-jazyk]").forEach(b => b.setAttribute("aria-pressed", b.dataset.jazyk === jazyk));
+  if (chyba) return obsah.replaceChildren(el("p", "priste", t.chyba));
+  if (!data) return;
+  const volba = el("div", "porce");
+  volba.setAttribute("role", "group");
+  for (const n of ["1", "2"]) {
+    const b = el("button", "", t.porce[n]);
+    b.setAttribute("aria-pressed", n === porce);
+    b.onclick = () => { porce = n; uloz("porce", n); vykresli(); document.querySelectorAll(".porce button")[n - 1].focus(); };
+    volba.append(b);
+  }
+  const posledni = data.pokusy.find(p => p.porce === porce && p.zmena);
+  obsah.replaceChildren(volba, ...data.recepty[porce].map(recept),
+    posledni ? el("p", "priste", t.priste, el("strong", "", text(posledni, "zmena")), `${posledni.kava}, ${datum(posledni.datum)}`) : "",
+    el("h2", "", t.pokusy), ...data.pokusy.map(pokus));
+}
+document.querySelectorAll("[data-jazyk]").forEach(b => b.onclick = () => { jazyk = b.dataset.jazyk; uloz("jazyk", jazyk); vykresli(); });
+vykresli();
+fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw r.status; return r.json(); })
+  .then(d => { data = d; }).catch(() => { chyba = true; }).finally(vykresli);
+</script>
+</body>
+</html>
