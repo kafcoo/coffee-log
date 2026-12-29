@@ -5,17 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Kávový deník</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5h26L19 21v6h-6v-6z' fill='%237a3f1d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5h26L19 21v6h-6v-6z' fill='%234a2a18'/%3E%3C/svg%3E">
 <style>
 :root {
-  --sklo: #e6eeee; --list: #f8fbfb; --text: #1d3236; --tlumeny: #4d666b;
-  --kava: #7a3f1d; --protek: #dcb68c; --tresen: #a8203c; --linka: #bccdce;
+  /* Od espressa po mléko, žádná jiná barva než hnědá. */
+  --pozadi: #e9dccb; --list: #fffdfa; --text: #24160e; --tlumeny: #67503f;
+  --akcent: #84502a; --linka: #c9b39a;
+  --louhovani: #4a2a18; --bloom: #8a5a35; --protek: #c99f72;
   font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
-  color: var(--text); background: var(--sklo); line-height: 1.45;
+  color: var(--text); background: var(--pozadi); line-height: 1.45;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --sklo: #14272b; --list: #1c3439; --text: #e3eeee; --tlumeny: #9fb8bb;
-    --kava: #b8703f; --protek: #735433; --tresen: #ff8a9c; --linka: #365258; }
+  :root { --pozadi: #1a110b; --list: #2a1c13; --text: #f3e9dc; --tlumeny: #bfa68e;
+    --akcent: #d3a06c; --linka: #4d3728;
+    --louhovani: #6b3d22; --bloom: #95613a; --protek: #d6b48c; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -27,23 +30,23 @@ h3 { font-size: 1.1rem; margin: 0; }
 p { margin: 0; }
 .jazyk, .porce { display: flex; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 44px; }
-button:focus-visible { outline: 3px solid var(--tresen); outline-offset: 2px; border-radius: 6px; }
+button:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; border-radius: 6px; }
 .jazyk button { padding: 0 .6rem; color: var(--tlumeny); }
 .jazyk button[aria-pressed=true] { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .metody { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: 1.2rem; }
 .metody button { font-size: clamp(1.15rem, 5.2vw, 1.45rem); font-weight: 700; padding: 0; color: var(--tlumeny); border-bottom: 4px solid transparent; white-space: nowrap; }
-.metody button[aria-pressed=true] { color: var(--text); border-color: var(--kava); }
+.metody button[aria-pressed=true] { color: var(--text); border-color: var(--akcent); }
 .filtry { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; margin-top: 1rem; }
 .filtry > div { display: flex; border: 1px solid var(--linka); border-radius: 10px; max-width: 100%; overflow-x: auto; }
 .filtry button { flex: none; padding: 0 .85rem; color: var(--tlumeny); }
 .filtry button + button { border-left: 1px solid var(--linka); }
-.filtry button[aria-pressed=true] { background: var(--text); color: var(--sklo); font-weight: 700; }
+.filtry button[aria-pressed=true] { background: var(--text); color: var(--pozadi); font-weight: 700; }
 .filtry button:focus-visible { outline-offset: -4px; }
 button:disabled { opacity: .45; cursor: not-allowed; }
 .plocha { margin-top: 1.4rem; }
 .seznam { display: flex; flex-wrap: wrap; gap: .5rem; }
 .seznam button { text-align: left; padding: .5rem .9rem; border-left: 5px solid var(--linka); background: var(--list); }
-.seznam button[aria-pressed=true] { border-color: var(--tresen); font-weight: 700; }
+.seznam button[aria-pressed=true] { border-color: var(--akcent); font-weight: 700; }
 .seznam small { display: block; font-size: .9rem; font-weight: 400; color: var(--tlumeny); }
 .recept { margin-top: 1.6rem; }
 .recept h2 { font-size: 1.6rem; margin: 0 0 .1rem; }
@@ -57,7 +60,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .udaje .siroky { grid-column: 1 / -1; }
 .udaje .siroky dd { font-size: 1.05rem; font-weight: 400; }
 .udaje .nevime { font-size: 1.05rem; font-weight: 400; color: var(--tlumeny); }
-.hvezdy { color: var(--tresen); font-weight: 700; white-space: nowrap; }
+.hvezdy { color: var(--akcent); font-weight: 700; white-space: nowrap; }
 .kroky { list-style: none; margin: 1.2rem 0 0; padding: 0; }
 .kroky li { display: flex; gap: .9rem; padding: .3rem 0; }
 .kroky b { min-width: 2.6rem; font-variant-numeric: tabular-nums; }
@@ -69,13 +72,13 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .prubeh { display: flex; margin-top: 1.2rem; }
 .usek { min-width: 0; font-variant-numeric: tabular-nums; }
 .usek span { display: flex; align-items: center; height: 3rem; padding: 0 .45rem; font-weight: 600; overflow: hidden; }
-.zavreno span, .louhovani span { background: #7a3f1d; color: #fff; }
-.otevreno span, .protekani span, .stlaceni span { background: var(--protek); color: var(--text); }
-.bloom span { background: #9a5a2c; color: #fff; }
-.usek + .usek span { border-left: 4px solid var(--tresen); }
+.zavreno span, .louhovani span { background: var(--louhovani); color: #fff; }
+.otevreno span, .protekani span, .stlaceni span { background: var(--protek); color: #24160e; }
+.bloom span { background: var(--bloom); color: #fff; }
+.usek + .usek span { border-left: 3px solid var(--pozadi); }
 .usek:last-child span { border-radius: 0 1.5rem 1.5rem 0; }
 .usek small { display: block; font-size: 1rem; margin-top: .3rem; color: var(--tlumeny); }
-.priste { background: var(--list); border-left: 6px solid var(--tresen); padding: 1rem 1.1rem; margin-top: 2.2rem; }
+.priste { background: var(--list); border-left: 6px solid var(--akcent); padding: 1rem 1.1rem; margin-top: 2.2rem; }
 .priste strong { display: block; font-size: 1.3rem; }
 .recept .nadpis-pokusy { font-size: 1.35rem; margin: 2.6rem 0 .8rem; }
 .pokus { padding: 1.1rem 0; border-top: 1px solid var(--linka); }
