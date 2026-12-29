@@ -19,7 +19,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.obal { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.1rem 4rem; }
+.obal { max-width: 58rem; margin: 0 auto; padding: 1.25rem 1.1rem 4rem; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 h1 { font-size: 1.35rem; margin: 0; }
 h2 { font-size: 1.6rem; margin: 3rem 0 .9rem; line-height: 1.15; }
@@ -30,36 +30,54 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 button:focus-visible { outline: 3px solid var(--tresen); outline-offset: 2px; border-radius: 6px; }
 .jazyk button { padding: 0 .6rem; color: var(--tlumeny); }
 .jazyk button[aria-pressed=true] { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.porce { margin: 1.4rem 0 0; gap: 1.4rem; }
-.porce button { font-size: 1.6rem; font-weight: 700; padding: 0; color: var(--tlumeny); border-bottom: 4px solid transparent; }
-.porce button[aria-pressed=true] { color: var(--text); border-color: var(--kava); }
-.recept { border-bottom: 1px solid var(--linka); }
-.recept[open] { padding-bottom: 1.4rem; }
-summary { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; padding: .9rem 2rem .9rem 0; cursor: pointer; list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; position: absolute; right: .3rem; top: 1.25rem; width: .55rem; height: .55rem; border: solid var(--tlumeny); border-width: 0 3px 3px 0; transform: rotate(45deg); }
-.recept[open] summary::after { transform: rotate(-135deg); }
-summary h2 { font-size: 1.35rem; margin: 0; }
-summary:focus-visible { outline: 3px solid var(--tresen); outline-offset: 2px; border-radius: 6px; }
+.metody { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: 1.2rem; }
+.metody button { font-size: clamp(1.15rem, 5.2vw, 1.45rem); font-weight: 700; padding: 0; color: var(--tlumeny); border-bottom: 4px solid transparent; white-space: nowrap; }
+.metody button[aria-pressed=true] { color: var(--text); border-color: var(--kava); }
+.filtry { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; margin-top: 1rem; }
+.filtry > div { display: flex; border: 1px solid var(--linka); border-radius: 10px; max-width: 100%; overflow-x: auto; }
+.filtry button { flex: none; padding: 0 .85rem; color: var(--tlumeny); }
+.filtry button + button { border-left: 1px solid var(--linka); }
+.filtry button[aria-pressed=true] { background: var(--text); color: var(--sklo); font-weight: 700; }
+.filtry button:focus-visible { outline-offset: -4px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.plocha { margin-top: 1.4rem; }
+.seznam { display: flex; flex-wrap: wrap; gap: .5rem; }
+.seznam button { text-align: left; padding: .5rem .9rem; border-left: 5px solid var(--linka); background: var(--list); }
+.seznam button[aria-pressed=true] { border-color: var(--tresen); font-weight: 700; }
+.seznam small { display: block; font-size: .9rem; font-weight: 400; color: var(--tlumeny); }
+.recept { margin-top: 1.6rem; }
+.recept h2 { font-size: 1.6rem; margin: 0 0 .1rem; }
+@media (min-width: 48rem) {
+  .plocha { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2.6rem; align-items: start; }
+  .seznam { flex-direction: column; flex-wrap: nowrap; }
+  .recept { margin-top: 0; }
+}
+.udaje { grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); gap: .8rem 1rem; margin-top: .9rem; }
+.udaje dd { font-size: 1.25rem; font-weight: 700; }
+.udaje .siroky { grid-column: 1 / -1; }
+.udaje .siroky dd { font-size: 1.05rem; font-weight: 400; }
+.udaje .nevime { font-size: 1.05rem; font-weight: 400; color: var(--tlumeny); }
 .hvezdy { color: var(--tresen); font-weight: 700; white-space: nowrap; }
 .kroky { list-style: none; margin: 1.2rem 0 0; padding: 0; }
 .kroky li { display: flex; gap: .9rem; padding: .3rem 0; }
 .kroky b { min-width: 2.6rem; font-variant-numeric: tabular-nums; }
 .poznamka { margin-top: .9rem; } .zdroj { margin-top: .5rem; color: var(--tlumeny); font-size: .92rem; }
+.zdroj a { color: inherit; }
 .stav { color: var(--tlumeny); }
 .pomer { font-size: clamp(2.6rem, 13vw, 4.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin: .35rem 0; }
-.nastaveni { font-size: 1.2rem; }
 /* Průběh přípravy: úseky s otevřeným a zavřeným ventilem, šířka podle času. */
 .prubeh { display: flex; margin-top: 1.2rem; }
 .usek { min-width: 0; font-variant-numeric: tabular-nums; }
-.usek span { display: flex; align-items: center; height: 3rem; padding: 0 .6rem; font-weight: 600; overflow: hidden; }
-.zavreno span { background: #7a3f1d; color: #fff; }
-.otevreno span { background: var(--protek); color: var(--text); }
+.usek span { display: flex; align-items: center; height: 3rem; padding: 0 .45rem; font-weight: 600; overflow: hidden; }
+.zavreno span, .louhovani span { background: #7a3f1d; color: #fff; }
+.otevreno span, .protekani span, .stlaceni span { background: var(--protek); color: var(--text); }
+.bloom span { background: #9a5a2c; color: #fff; }
 .usek + .usek span { border-left: 4px solid var(--tresen); }
 .usek:last-child span { border-radius: 0 1.5rem 1.5rem 0; }
 .usek small { display: block; font-size: 1rem; margin-top: .3rem; color: var(--tlumeny); }
 .priste { background: var(--list); border-left: 6px solid var(--tresen); padding: 1rem 1.1rem; margin-top: 2.2rem; }
 .priste strong { display: block; font-size: 1.3rem; }
+.recept .nadpis-pokusy { font-size: 1.35rem; margin: 2.6rem 0 .8rem; }
 .pokus { padding: 1.1rem 0; border-top: 1px solid var(--linka); }
 .hlava { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
 .znamka { font-weight: 700; white-space: nowrap; }
@@ -77,26 +95,37 @@ dt { color: var(--tlumeny); } dd { margin: 0; }
       <button data-jazyk="cs" lang="cs">Čeština</button><button data-jazyk="en" lang="en">English</button>
     </div>
   </header>
-  <main id="obsah" aria-live="polite"></main>
+  <main id="obsah"></main>
 </div>
 <script>
+const METODY = { v60: "V60", switch: "Hario Switch", aeropress: "AeroPress" };
 const T = {
-  cs: { titul: "Kávový deník", porce: { 1: "1 porce", 2: "2 porce" }, osvedceny: "osvědčený", vyzkouset: "neověřený", neuplny: "chybí údaje", ze5: "z 5", zdroj: "Zdroj", recept: "recept",
-    voda: "voda", mleti: "Mletí", na: "na Timemore C5 Pro", zavreno: "Zavřeno", otevrenoVentil: "Otevřeno",
-    priste: "Příště", pokusy: "Pokusy", bez: "bez hodnocení", otevreno: "otevřeno", celkem: "celkem",
+  cs: { titul: "Kávový deník", porce: { 1: "1 porce", 2: "2 porce" }, vsechny: "Všechny kávy",
+    osvedceny: "osvědčený", vyzkouset: "neověřený", neuplny: "chybí údaje", ze5: "z 5", zdroj: "Zdroj",
+    mleti: "Mletí", teplota: "Teplota vody", pomer: "Poměr", louhovani: "Louhování", celkem: "Celkem", manipulace: "Bloom a kroužení", nevime: "neuvedeno",
+    faze: { zavreno: "Zavřeno", otevreno: "Otevřeno", louhovani: "Louhuje se", stlaceni: "Stlačit", bloom: "Bloom", protekani: "Protéká" },
+    konec: { v60: "louhováno do", switch: "otevřeno", aeropress: "stlačeno" },
+    priste: "Příště", nejlepsi: "Nejlepší pokus", pokusy: "Pokusy s tímto receptem", bez: "bez hodnocení",
     cca: "cca ", chut: "Chuť", libilo: "Líbilo se", nelibilo: "Nelíbilo se", zmena: "Příště",
+    zadny: k => k ? `S kávou ${k} tu zatím žádný pokus není.` : "Zatím tu žádný pokus není.",
+    metoda: "Způsob přípravy", pocet: "Počet porcí", kava: "Káva", recepty: "Recepty",
     chyba: "Data se nenačetla. Zkontroluj připojení a načti stránku znovu." },
-  en: { titul: "Coffee log", porce: { 1: "1 cup", 2: "2 cups" }, osvedceny: "works well", vyzkouset: "untested", neuplny: "details missing", ze5: "out of 5", zdroj: "Source", recept: "recipe",
-    voda: "water", mleti: "Grind", na: "on Timemore C5 Pro", zavreno: "Closed", otevrenoVentil: "Open",
-    priste: "Next time", pokusy: "Brews", bez: "not rated", otevreno: "opened", celkem: "total",
+  en: { titul: "Coffee log", porce: { 1: "1 cup", 2: "2 cups" }, vsechny: "All coffees",
+    osvedceny: "works well", vyzkouset: "untested", neuplny: "details missing", ze5: "out of 5", zdroj: "Source",
+    mleti: "Grind", teplota: "Water temperature", pomer: "Ratio", louhovani: "Steeping", celkem: "Total", manipulace: "Bloom and swirl", nevime: "not noted",
+    faze: { zavreno: "Closed", otevreno: "Open", louhovani: "Steeping", stlaceni: "Press", bloom: "Bloom", protekani: "Draining" },
+    konec: { v60: "steeped until", switch: "opened", aeropress: "pressed" },
+    priste: "Next time", nejlepsi: "Best brew", pokusy: "Brews with this recipe", bez: "not rated",
     cca: "about ", chut: "Taste", libilo: "Liked", nelibilo: "Disliked", zmena: "Next time",
+    zadny: k => k ? `No brews with ${k} yet.` : "No brews yet.",
+    metoda: "Brewing method", pocet: "Cups", kava: "Coffee", recepty: "Recipes",
     chyba: "The data did not load. Check your connection and reload the page." },
 };
 const uloz = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const nacti = k => { try { return localStorage.getItem(k); } catch { return null; } };
 let jazyk = nacti("jazyk") || (/^(cs|sk)/.test(navigator.language) ? "cs" : "en");
 if (!T[jazyk]) jazyk = "cs";
-let porce = nacti("porce") === "2" ? "2" : "1";
+const volba = { metoda: nacti("metoda") || "switch", porce: nacti("porce") || "1", kava: nacti("kava") || "", recept: nacti("recept") || "" };
 let data = null, chyba = false;
 
 function el(tag, trida, ...deti) {
@@ -106,6 +135,13 @@ function el(tag, trida, ...deti) {
   return e;
 }
 const cislo = x => jazyk === "cs" ? String(x).replace(".", ",") : String(x);
+const cas = x => x.replace("~", T[jazyk].cca);
+function mleti(x) {
+  const [zaklad, kliky] = x.split("+");
+  if (!kliky) return cislo(zaklad);
+  const slovo = jazyk === "en" ? (kliky === "1" ? "click" : "clicks") : kliky === "1" ? "klik" : kliky < 5 ? "kliky" : "kliků";
+  return `${cislo(zaklad)} + ${kliky}\u00a0${slovo}`;
+}
 const teplota = x => cislo(x).replace("~", T[jazyk].cca) + "\u00a0°C";
 const datum = d => new Date(d + "T12:00").toLocaleDateString(jazyk === "cs" ? "cs-CZ" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 const text = (p, k) => p[jazyk === "en" ? k + "_en" : k];
@@ -119,48 +155,84 @@ function hvezdy(x) {
 const vteriny = c => { const [m, s] = c.split(":").map(Number); return m * 60 + s; };
 
 function prubeh(r) {
-  if (!r.kroky.length || r.kroky[0].cas !== "0:00" || r.kroky.some(k => !k.cas || !k.ventil)) return "";
-  const casy = r.kroky.map(k => vteriny(k.cas));
+  if (!r.kroky.length || r.kroky[0].cas !== "0:00" || r.kroky.some(k => !k.cas || !k.faze)) return "";
+  // Louhování přerušené jen zakroužením je pořád jeden úsek.
+  const useky = r.kroky.filter((k, i) => k.faze !== "louhovani" || r.kroky[i - 1]?.faze !== "louhovani");
+  const casy = useky.map(k => vteriny(k.cas));
   // Bez známého konce dostane poslední úsek minutu.
-  const konec = r.celkem ? vteriny(r.celkem.split("–").pop()) : casy.at(-1) + 60;
+  const konec = r.celkem ? vteriny(r.celkem.replace("~", "").split("–").pop()) : casy.at(-1) + 60;
   const pruh = el("div", "prubeh");
-  r.kroky.forEach((k, i) => {
-    const u = el("div", "usek " + k.ventil, el("span", "", T[jazyk][k.ventil === "zavreno" ? "zavreno" : "otevrenoVentil"]), el("small", "", k.cas));
+  useky.forEach((k, i) => {
+    const u = el("div", "usek " + k.faze, el("span", "", T[jazyk].faze[k.faze]), el("small", "", k.cas));
     u.style.flex = `${(casy[i + 1] ?? konec) - casy[i]} 1 0`;
     pruh.append(u);
   });
   return pruh;
 }
-function recept(r, i) {
-  const t = T[jazyk], uplny = r.kava_g && r.voda_g && r.mleti && r.teplota_c;
-  const seznam = el("ol", "kroky", ...r.kroky.map(k => el("li", "", k.cas ? el("b", "", k.cas) : "", el("span", "", text(k, "co")))));
-  const d = el("details", "recept",
-    el("summary", "", el("h2", "", text(r, "nazev")),
-      r.hodnocenych ? el("span", "stav", hvezdy(r.prumer), ` ${cislo(r.prumer)} (${r.hodnocenych}×)`) : el("span", "stav", t[r.stav])),
-    uplny ? el("p", "pomer", `${cislo(r.kava_g)} g / ${cislo(r.voda_g)} g`) : "",
-    uplny ? el("p", "nastaveni", `${t.mleti} ${cislo(r.mleti)} ${t.na}, ${t.voda} ${teplota(r.teplota_c)}` + (r.celkem ? `, ${t.celkem} ${r.celkem}` : "")) : "",
-    prubeh(r), seznam,
-    r.poznamka ? el("p", "poznamka", text(r, "poznamka")) : "",
-    r.zdroj ? el("p", "zdroj", `${t.zdroj}: ${text(r, "zdroj")}`) : "");
-  d.open = i === 0;
-  return d;
+const stav = r => r.hodnocenych
+  ? el("span", "stav", hvezdy(r.prumer), ` ${cislo(r.prumer)} (${r.hodnocenych}×)`)
+  : el("span", "stav", T[jazyk][r.stav]);
+
+function recept(r) {
+  const t = T[jazyk];
+  const dl = el("dl", "udaje");
+  const udaj = (nazev, hodnota, vzdy, trida) => {
+    if (hodnota || vzdy) dl.append(el("div", trida, el("dt", "", nazev), el("dd", hodnota ? "" : "nevime", hodnota || t.nevime)));
+  };
+  udaj(t.mleti, r.mleti && mleti(r.mleti), true);
+  udaj(t.teplota, r.teplota_c && teplota(r.teplota_c), true);
+  udaj(t.pomer, r.kava_g && r.voda_g && `1 : ${cislo(Math.round(r.voda_g / r.kava_g * 10) / 10)}`);
+  udaj(t.louhovani, r.louhovani);
+  udaj(t.celkem, r.celkem && cas(r.celkem));
+  udaj(t.manipulace, text(r, "manipulace"), false, "siroky");
+  let zdroj = "";
+  if (r.zdroj) {
+    zdroj = el("p", "zdroj", t.zdroj + ": ");
+    if (r.odkaz) { const o = el("a", "", text(r, "zdroj")); o.href = r.odkaz; zdroj.append(o); } else zdroj.append(text(r, "zdroj"));
+  }
+  return [el("h2", "", text(r, "nazev")), stav(r),
+    r.kava_g && r.voda_g ? el("p", "pomer", `${cislo(r.kava_g)} g / ${cislo(r.voda_g)} g`) : "", dl, prubeh(r),
+    el("ol", "kroky", ...r.kroky.map(k => el("li", "", k.cas ? el("b", "", k.cas) : "", el("span", "", text(k, "co"))))),
+    r.poznamka ? el("p", "poznamka", text(r, "poznamka")) : "", zdroj];
 }
-const nazevReceptu = p => {
-  const r = Object.values(data.recepty).flat().find(x => x.id === p.recept);
-  return r ? text(r, "nazev") : "";
-};
 function pokus(p) {
   const t = T[jazyk];
   const udaje = [p.kava_g && p.voda_g && `${cislo(p.kava_g)} g / ${cislo(p.voda_g)} g`,
-    p.mleti && `${t.mleti.toLowerCase()} ${cislo(p.mleti)}`, p.teplota_c && teplota(p.teplota_c),
-    p.otevreno && `${t.otevreno} ${p.otevreno}`, p.celkem && `${t.celkem} ${p.celkem}`].filter(Boolean).join(", ");
+    p.mleti && `${t.mleti.toLowerCase()} ${mleti(p.mleti)}`, p.teplota_c && teplota(p.teplota_c),
+    p.konec_louhovani && `${t.konec[p.metoda]} ${p.konec_louhovani}`,
+    p.celkem && `${t.celkem.toLowerCase()} ${cas(p.celkem)}`].filter(Boolean).join(", ");
   const dl = el("dl");
-  for (const k of ["chut", "libilo", "nelibilo", "zmena"])
+  for (const k of ["manipulace", "chut", "libilo", "nelibilo", "zmena"])
     if (text(p, k)) dl.append(el("dt", "", t[k]), el("dd", "", text(p, k)));
   return el("article", "pokus",
     el("div", "hlava", el("h3", "", p.kava),
       el("span", p.hodnoceni ? "znamka" : "znamka bez", p.hodnoceni ? hvezdy(Number(p.hodnoceni)) : t.bez)),
-    el("p", "stav", datum(p.datum) + (nazevReceptu(p) && `, ${t.recept} ${nazevReceptu(p)}`)), el("p", "", udaje), dl);
+    el("p", "stav", datum(p.datum)), el("p", "", udaje), dl);
+}
+function souhrn(pokusy) {
+  const t = T[jazyk], ramecky = [];
+  const nejlepsi = pokusy.filter(p => p.hodnoceni).sort((a, b) => b.hodnoceni - a.hodnoceni)[0];
+  if (nejlepsi) ramecky.push(el("p", "priste", t.nejlepsi, el("strong", "", nejlepsi.mleti ? `${t.mleti} ${mleti(nejlepsi.mleti)} ` : "", hvezdy(Number(nejlepsi.hodnoceni))), `${nejlepsi.kava}, ${datum(nejlepsi.datum)}`));
+  if (pokusy[0]?.zmena) ramecky.push(el("p", "priste", t.priste, el("strong", "", text(pokusy[0], "zmena")), `${pokusy[0].kava}, ${datum(pokusy[0].datum)}`));
+  return ramecky;
+}
+function prepinac(trida, popis, klic, moznosti) {
+  const d = el("div", trida);
+  d.setAttribute("role", "group");
+  d.setAttribute("aria-label", popis);
+  for (const [hodnota, obsah, vypnuto] of moznosti) {
+    const b = el("button", "", ...[obsah].flat());
+    b.dataset.volba = klic + ":" + hodnota;
+    b.disabled = !!vypnuto;
+    b.setAttribute("aria-pressed", hodnota === volba[klic]);
+    b.onclick = () => {
+      volba[klic] = hodnota;
+      vykresli();
+      document.querySelector(`[data-volba="${CSS.escape(klic + ":" + hodnota)}"]`)?.focus();
+    };
+    d.append(b);
+  }
+  return d;
 }
 function vykresli() {
   const t = T[jazyk], obsah = document.getElementById("obsah");
@@ -169,18 +241,27 @@ function vykresli() {
   document.querySelectorAll("[data-jazyk]").forEach(b => b.setAttribute("aria-pressed", b.dataset.jazyk === jazyk));
   if (chyba) return obsah.replaceChildren(el("p", "priste", t.chyba));
   if (!data) return;
-  const volba = el("div", "porce");
-  volba.setAttribute("role", "group");
-  for (const n of ["1", "2"]) {
-    const b = el("button", "", t.porce[n]);
-    b.setAttribute("aria-pressed", n === porce);
-    b.onclick = () => { porce = n; uloz("porce", n); vykresli(); document.querySelectorAll(".porce button")[n - 1].focus(); };
-    volba.append(b);
-  }
-  const posledni = data.pokusy.find(p => p.porce === porce && p.zmena);
-  obsah.replaceChildren(volba, ...data.recepty[porce].map(recept),
-    posledni ? el("p", "priste", t.priste, el("strong", "", text(posledni, "zmena")), `${posledni.kava}, ${datum(posledni.datum)}`) : "",
-    el("h2", "", t.pokusy), ...data.pokusy.map(pokus));
+  // Uložená volba nemusí v nových datech existovat, vždy se dorovná na něco platného.
+  if (!METODY[volba.metoda]) volba.metoda = "switch";
+  const pro = n => data.recepty[n].filter(r => r.metoda === volba.metoda);
+  if (!["1", "2"].includes(volba.porce) || !pro(volba.porce).length) volba.porce = pro("1").length ? "1" : "2";
+  if (!data.kavy.some(k => k.nazev === volba.kava)) volba.kava = "";
+  const recepty = pro(volba.porce);
+  const vybrany = recepty.find(r => r.id === volba.recept) || recepty[0];
+  volba.recept = vybrany.id;
+  for (const k in volba) uloz(k, volba[k]);
+
+  const pokusy = data.pokusy.filter(p => p.recept === vybrany.id && (!volba.kava || p.kava === volba.kava));
+  const kratce = data.kavy.find(k => k.nazev === volba.kava)?.kratce;
+  obsah.replaceChildren(
+    prepinac("metody", t.metoda, "metoda", Object.entries(METODY).map(([k, n]) => [k, n, !["1", "2"].some(x => data.recepty[x].some(r => r.metoda === k))])),
+    el("div", "filtry",
+      prepinac("", t.pocet, "porce", ["1", "2"].map(n => [n, t.porce[n], !pro(n).length])),
+      prepinac("", t.kava, "kava", [["", t.vsechny], ...data.kavy.map(k => [k.nazev, k.kratce])])),
+    el("div", "plocha",
+      prepinac("seznam", t.recepty, "recept", recepty.map(r => [r.id, [text(r, "nazev"), el("small", "", stav(r))]])),
+      el("article", "recept", ...recept(vybrany), ...souhrn(pokusy),
+        el("h2", "nadpis-pokusy", t.pokusy), ...(pokusy.length ? pokusy.map(pokus) : [el("p", "stav", t.zadny(kratce))]))));
 }
 document.querySelectorAll("[data-jazyk]").forEach(b => b.onclick = () => { jazyk = b.dataset.jazyk; uloz("jazyk", jazyk); vykresli(); });
 vykresli();

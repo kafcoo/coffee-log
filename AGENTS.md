@@ -1,13 +1,17 @@
 # Kávový deník: pravidla pro AI agenta
 
-Tomáš diktuje, jak připravil kávu a jak chutnala. Ty z toho uděláš jeden řádek v `pokusy.csv`. Recepty jsou v `recepty.json`. Platí pro libovolného agenta (Claude, Codex, Gemini a další). Mluv česky, stručně.
+Tomáš diktuje, jak připravil kávu a jak chutnala. Ty z toho uděláš jeden řádek v `pokusy.csv`. Recepty jsou v `recepty.json`, seznam káv v `kavy.json`. Platí pro libovolného agenta (Claude, Codex, Gemini a další). Mluv česky, stručně.
 
-Kávovar je Hario Switch, mlýnek Timemore C5 Pro.
+Mlýnek je Timemore C5 Pro. Způsoby přípravy (`metoda`):
+
+- `v60`: klasické překapávání, i když se dělá ve Switchi, který je celou dobu otevřený.
+- `switch`: Hario Switch velikosti 03, kde se aspoň chvíli louhuje se zavřeným ventilem (steep and release, 50/50).
+- `aeropress`: AeroPress.
 
 ## Zápis pokusu
 
 1. **Vytáhni údaje z diktování.** Počítej s chybami přepisu („patnáct na dvě stě čtyřicet“ = 15 g / 240 g). Když si nejsi jistý, zeptej se.
-2. **Na chybějící údaje se doptej jednou zprávou, všechny najednou.** Potřebuješ: kávu, recept, porce, gramy kávy a vody, mletí, teplotu, čas otevření, hvězdičky 1–5, co se líbilo, co ne a co příště změnit. Celkový čas je nepovinný.
+2. **Na chybějící údaje se doptej jednou zprávou, všechny najednou.** Potřebuješ: kávu, způsob přípravy a recept, porce, gramy kávy a vody, mletí, teplotu, jak dlouho se louhovalo, jestli byl bloom a kdy se kroužilo nebo míchalo, hvězdičky 1–5, co se líbilo, co ne a co příště změnit. Celkový čas je nepovinný.
 3. **Nic si nevymýšlej.** Co Tomáš neví nebo nechce říct, zůstane prázdné. Hodnocení nikdy neodhaduj z popisu. „Jako minule“ znamená převzít údaje z posledního pokusu, „podle receptu X“ údaje z receptu. V obou případech je ukaž v souhrnu. Bez udaného data použij dnešní (Europe/Prague).
 4. **Ukaž souhrn a počkej na potvrzení.** Krátký seznam všech polí, u prázdných napiš „neuvedeno“.
 5. **Ulož:** přidej řádek na konec `pokusy.csv` a spusť `python3 aktualizuj.py`. Skript data zkontroluje a přegeneruje `README.md` a `data.json`. Když ohlásí chybu, oprav data, ne skript.
@@ -28,29 +32,35 @@ Tomáš hodnotí každý pokus, ne recept. Hvězdičky receptu jsou průměr jeh
 | 2 | nepovedla se |
 | 1 | vylít |
 
-Půlky jsou v pořádku. Pro každý počet porcí platí: od 3 ohodnocených pokusů řadí recepty hvězdičky, do té doby rozhoduje `stav`.
+Půlky jsou v pořádku. Pro každý počet porcí platí: od 3 ohodnocených pokusů řadí recepty hvězdičky, do té doby rozhoduje `stav`. Pokus bez vyplněného `recept` se na stránce neukáže, tak ho vždy k nějakému přiřaď nebo se zeptej, jestli založit nový.
 
 ## Recepty v recepty.json
 
 - `stav`: `osvedceny` (Tomáš řekl, že funguje), `vyzkouset`, `neuplny` (chybí údaj, bez kterého se podle receptu nedá vařit). Stav měň jen podle toho, co Tomáš řekl.
-- `kroky`: `cas` m:ss, `ventil` `otevreno` / `zavreno`, `co` a `co_en`. Neznámé hodnoty nech jako prázdný text.
-- Do zavřeného Switche se vejde nejvýš 360 ml (velikost 03) nebo 200 ml (velikost 02). Recept, který tam lije víc, neukládej jako hotový.
+- `kroky`: `cas` m:ss, `faze`, `co` a `co_en`. Fáze pro Switch jsou `zavreno` a `otevreno`, pro V60 `bloom` a `protekani`, pro AeroPress `louhovani` a `stlaceni`. Z fází se kreslí časová osa.
+- `louhovani` je délka louhování, `manipulace` bloom, kroužení a míchání. Neznámé hodnoty nech jako prázdný text.
+- Do zavřeného Switche 03 se vejde nejvýš 360 ml. Recept, který tam lije víc, neukládej jako hotový.
 - Když pokus s jiným mletím nebo teplotou dopadne líp než recept, navrhni recept upravit. Uprav ho až po Tomášově souhlasu a do `poznamka` napiš proč.
-- Nový recept přidej, jen když o to Tomáš řekne. Převzatý recept přepiš vlastními slovy a uveď `zdroj`.
+- Nový recept přidej, jen když o to Tomáš řekne. Převzatý recept přepiš vlastními slovy a uveď `zdroj`, případně `odkaz`.
+- „Uprav recept Základ, mletí 14“ je běžný požadavek: ukaž starou a novou hodnotu, po potvrzení ulož stejně jako pokus.
+- Novou kávu přidej do `kavy.json` (`nazev` s pražírnou v závorce, `kratce` na tlačítko).
 
 ## Sloupce v pokusy.csv
 
 | Sloupec | Formát |
 |---|---|
 | `datum` | RRRR-MM-DD |
-| `kava` | název a v závorce pražírna, pokaždé stejně napsané |
+| `kava` | přesně `nazev` z `kavy.json` |
+| `metoda` | `v60`, `switch` nebo `aeropress` |
 | `porce` | 1 nebo 2 |
 | `recept` | `id` z `recepty.json`, bez receptu prázdné |
 | `kava_g`, `voda_g` | číslo, desetinná tečka |
-| `mleti` | číslo na Timemore C5 Pro |
+| `mleti` | číslo na Timemore C5 Pro, kliky navíc za plus: `7+2` je 7 a 2 kliky |
 | `teplota_c` | číslo, přibližná hodnota s vlnovkou (`~90`), rozsah s pomlčkou (`91–92`) |
-| `otevreno`, `celkem` | m:ss, kdy se Switch naposledy otevřel a kdy káva dotekla |
+| `konec_louhovani` | m:ss, kdy se Switch naposledy otevřel nebo se začal stlačovat AeroPress, u V60 prázdné |
+| `celkem` | m:ss, kdy byla káva hotová, přibližně `~3:10` |
 | `hodnoceni` | hvězdičky 1–5, půlka jako `4.5` |
+| `manipulace` | bloom, kroužení, míchání a kdy |
 | `chut` | neutrální popis chuti |
 | `libilo`, `nelibilo`, `zmena` | Tomášovými slovy, krátce |
 | `*_en` | anglický překlad stejného textu, doplň ho sám |

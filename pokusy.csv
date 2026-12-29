@@ -1,2 +1,3 @@
-datum,kava,porce,recept,kava_g,voda_g,mleti,teplota_c,otevreno,celkem,hodnoceni,chut,libilo,nelibilo,zmena,chut_en,libilo_en,nelibilo_en,zmena_en
-2026-12-16,Sakura (Kopi Bean),1,zaklad-1,15,240,16,~90,2:00,,,"jemná, ne kyselá",příjemná vůně,vodová,zkusit mletí 15,"delicate, not sour",pleasant aroma,watery,try grind 15
+datum,kava,metoda,porce,recept,kava_g,voda_g,mleti,teplota_c,konec_louhovani,celkem,hodnoceni,manipulace,chut,libilo,nelibilo,zmena,manipulace_en,chut_en,libilo_en,nelibilo_en,zmena_en
+2026-11-05,Sakura (Kopi Bean),aeropress,1,aeropress,15,250,10,,2:30,~3:10,,zakrouženo ve 2:00,"nevýrazná, lehce hořká",,nepříjemná pachuť v puse,"ohlídat teplotu vody, asi byla moc horká",swirled at 2:00,"flat, slightly bitter",,unpleasant aftertaste,"watch the water temperature, it was probably too hot"
+2026-12-16,Sakura (Kopi Bean),switch,1,zaklad-1,15,240,16,~90,2:00,,,,"jemná, ne kyselá",příjemná vůně,vodová,zkusit mletí 15,,"delicate, not sour",pleasant aroma,watery,try grind 15

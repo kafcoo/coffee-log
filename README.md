@@ -1,10 +1,10 @@
 # Kávový deník
 
-Hario Switch, mlýnek Timemore C5 Pro. Přehled se generuje z [pokusy.csv](pokusy.csv) a [recepty.json](recepty.json).
+Mlýnek Timemore C5 Pro. Přehled se generuje z [pokusy.csv](pokusy.csv) a [recepty.json](recepty.json).
 
 ## 1 porce
 
-### Základ
+### Základ (Hario Switch)
 
 osvědčený, zatím bez hvězdiček
 
@@ -15,41 +15,36 @@ osvědčený, zatím bez hvězdiček
 
 Jednoduchý a funguje velmi dobře. S mletím 16 vyšla Sakura vodová, proto 15.
 
-### 50/50
+### AeroPress
 
-neověřený, zatím bez hvězdiček
+osvědčený, zatím bez hvězdiček
 
-**15 g / 250 g, mletí 13, 91–92 °C**
+**15 g / 250 g, mletí 7 + 2 kliky, celkem cca 3:10**
 
-- 0:00 (otevřeno): Během 20–25 sekund plynule nalij 125 g vody
-- 0:45 (zavřeno): Zavři, dolij do 250 g a nech louhovat
-- 2:00 (otevřeno): Otevři a nech protéct
+- 0:00: Nalij 250 g vody a nech louhovat
+- 2:00: Zakruž a nech stát
+- 2:30: Stlač
 
-Další: V60 se dvěma bloomy (chybí údaje, zatím bez hvězdiček)
+Takhle jsem ho dlouho pil. Teplotu jsem neměřil, příště ji zapsat.
+
+### Další
+
+- **One and Done (V60)**, osvědčený, zatím bez hvězdiček: 15 g / 225 g, 93 °C, celkem 2:00–2:30
+- **50/50 (Hario Switch)**, neověřený, zatím bez hvězdiček: 15 g / 250 g, mletí 13, 91–92 °C, celkem 2:30–3:00
 
 ## 2 porce
 
-### 500 ml
+### Základ (Hario Switch)
 
-neověřený, zatím bez hvězdiček
+osvědčený, zatím bez hvězdiček
 
-**33 g / 560 g, mletí 14, 92 °C**
+**30 g / 540 g, mletí 14, 92 °C, celkem 3:00–4:00**
 
 - 0:00 (otevřeno): Během 40–45 sekund pomalu nalij 280 g vody
-- 1:00 (zavřeno): Až první voda skoro proteče, zavři, dolij do 560 g a nech louhovat
+- 1:00 (zavřeno): Až první voda skoro proteče, zavři, dolij do 540 g a nech louhovat
 - 2:30 (otevřeno): Otevři a nech protéct
 
-Do zavřeného Switche se dolévá 280 g, potřebuje velikost 03.
-
-### Základ
-
-chybí údaje, zatím bez hvězdiček
-
-**30 g / 480 g, mletí 17, 90 °C**
-
-- 2:00 (otevřeno): Otevři a nech protéct
-
-Pozor, 480 g se do zavřeného Switche najednou nevejde (velikost 03 má 360 ml). Chybí, jak vodu rozdělit.
+Do zavřeného Switche 03 (360 ml) se dolévá jen 260 g, takže se tam vejde.
 
 ## Co se povedlo
 
@@ -58,10 +53,17 @@ Pozor, 480 g se do zavřeného Switche najednou nevejde (velikost 03 má 360 ml)
 ## Co se nepovedlo
 
 - vodová (Sakura (Kopi Bean), 16. 12. 2026)
+- nepříjemná pachuť v puse (Sakura (Kopi Bean), 5. 11. 2026)
 
 ## Poslední pokusy
 
-**16. 12. 2026, Sakura (Kopi Bean)**, recept Základ, bez hodnocení  
+**16. 12. 2026, Sakura (Kopi Bean)**, Základ (Hario Switch), bez hodnocení  
 15 g / 240 g, mletí 16, cca 90 °C, otevřeno 2:00  
 Chuť: jemná, ne kyselá  
 Příště: zkusit mletí 15
+
+**5. 11. 2026, Sakura (Kopi Bean)**, AeroPress, bez hodnocení  
+15 g / 250 g, mletí 10, stlačeno 2:30, celkem cca 3:10  
+Postup: zakrouženo ve 2:00  
+Chuť: nevýrazná, lehce hořká  
+Příště: ohlídat teplotu vody, asi byla moc horká

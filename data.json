@@ -1,15 +1,26 @@
 {
+ "kavy": [
+  {
+   "nazev": "Sakura (Kopi Bean)",
+   "kratce": "Sakura"
+  },
+  {
+   "nazev": "Brazil Cerrado (AlzaCafé)",
+   "kratce": "Cerrado"
+  }
+ ],
  "nazvy": {
-  "zaklad-1": "Základ",
-  "50-50": "50/50",
-  "v60-dva-bloomy": "V60 se dvěma bloomy",
-  "zaklad-2": "Základ",
-  "500-ml": "500 ml"
+  "zaklad-1": "Základ (Hario Switch)",
+  "50-50": "50/50 (Hario Switch)",
+  "aeropress": "AeroPress",
+  "one-and-done": "One and Done (V60)",
+  "zaklad-2": "Základ (Hario Switch)"
  },
  "recepty": {
   "1": [
    {
     "id": "zaklad-1",
+    "metoda": "switch",
     "porce": 1,
     "stav": "osvedceny",
     "nazev": "Základ",
@@ -18,17 +29,20 @@
     "voda_g": "240",
     "mleti": "15",
     "teplota_c": "90",
+    "louhovani": "2:00",
     "celkem": "",
+    "manipulace": "",
+    "manipulace_en": "",
     "kroky": [
      {
       "cas": "0:00",
-      "ventil": "zavreno",
+      "faze": "zavreno",
       "co": "Nalij 240 g vody a nech louhovat",
       "co_en": "Pour 240 g of water and let it steep"
      },
      {
       "cas": "2:00",
-      "ventil": "otevreno",
+      "faze": "otevreno",
       "co": "Otevři a nech protéct",
       "co_en": "Open and let it drain"
      }
@@ -37,11 +51,99 @@
     "poznamka_en": "Simple and works very well. Sakura came out watery at grind 16, so use 15.",
     "zdroj": "",
     "zdroj_en": "",
+    "odkaz": "",
+    "hodnocenych": 0,
+    "prumer": null
+   },
+   {
+    "id": "aeropress",
+    "metoda": "aeropress",
+    "porce": 1,
+    "stav": "osvedceny",
+    "nazev": "AeroPress",
+    "nazev_en": "AeroPress",
+    "kava_g": "15",
+    "voda_g": "250",
+    "mleti": "7+2",
+    "teplota_c": "",
+    "louhovani": "2:30",
+    "celkem": "~3:10",
+    "manipulace": "Zakroužit ve 2:00",
+    "manipulace_en": "Swirl at 2:00",
+    "kroky": [
+     {
+      "cas": "0:00",
+      "faze": "louhovani",
+      "co": "Nalij 250 g vody a nech louhovat",
+      "co_en": "Pour 250 g of water and let it steep"
+     },
+     {
+      "cas": "2:00",
+      "faze": "louhovani",
+      "co": "Zakruž a nech stát",
+      "co_en": "Swirl and let it rest"
+     },
+     {
+      "cas": "2:30",
+      "faze": "stlaceni",
+      "co": "Stlač",
+      "co_en": "Press"
+     }
+    ],
+    "poznamka": "Takhle jsem ho dlouho pil. Teplotu jsem neměřil, příště ji zapsat.",
+    "poznamka_en": "My usual AeroPress for a long time. I never measured the temperature, note it next time.",
+    "zdroj": "",
+    "zdroj_en": "",
+    "odkaz": "",
+    "hodnocenych": 0,
+    "prumer": null
+   },
+   {
+    "id": "one-and-done",
+    "metoda": "v60",
+    "porce": 1,
+    "stav": "osvedceny",
+    "nazev": "One and Done",
+    "nazev_en": "One and Done",
+    "kava_g": "15",
+    "voda_g": "225",
+    "mleti": "",
+    "teplota_c": "93",
+    "louhovani": "",
+    "celkem": "2:00–2:30",
+    "manipulace": "Dva bloomy po 45 g, po nich nekroužit",
+    "manipulace_en": "Two 45 g blooms, no swirling after them",
+    "kroky": [
+     {
+      "cas": "0:00",
+      "faze": "bloom",
+      "co": "První bloom, 45 g vody",
+      "co_en": "First bloom, 45 g of water"
+     },
+     {
+      "cas": "0:30",
+      "faze": "bloom",
+      "co": "Druhý bloom, dolij do 90 g",
+      "co_en": "Second bloom, top up to 90 g"
+     },
+     {
+      "cas": "1:00",
+      "faze": "protekani",
+      "co": "Svižně dolij do 225 g, malými kroužky blízko středu, a nech protéct",
+      "co_en": "Top up to 225 g briskly in small circles near the centre and let it drain"
+     }
+    ],
+    "poznamka": "Velmi chutnal, zatím jen s obyčejnou konvicí. Mletí se ladí podle času: proteče dřív než ve 2:00, mlít jemněji, později než ve 2:30, hruběji.",
+    "poznamka_en": "Tasted very good, so far only with a regular kettle. Adjust the grind by time: finer if it drains before 2:00, coarser if after 2:30.",
+    "zdroj": "Lance Hedrick",
+    "zdroj_en": "Lance Hedrick",
+    "odkaz": "https://www.youtube.com/watch?v=PNFVCmxBjQQ",
     "hodnocenych": 0,
     "prumer": null
    },
    {
     "id": "50-50",
+    "metoda": "switch",
     "porce": 1,
     "stav": "vyzkouset",
     "nazev": "50/50",
@@ -50,23 +152,26 @@
     "voda_g": "250",
     "mleti": "13",
     "teplota_c": "91–92",
+    "louhovani": "1:15",
     "celkem": "2:30–3:00",
+    "manipulace": "",
+    "manipulace_en": "",
     "kroky": [
      {
       "cas": "0:00",
-      "ventil": "otevreno",
+      "faze": "otevreno",
       "co": "Během 20–25 sekund plynule nalij 125 g vody",
       "co_en": "Pour 125 g of water steadily over 20–25 seconds"
      },
      {
       "cas": "0:45",
-      "ventil": "zavreno",
+      "faze": "zavreno",
       "co": "Zavři, dolij do 250 g a nech louhovat",
       "co_en": "Close, top up to 250 g and let it steep"
      },
      {
       "cas": "2:00",
-      "ventil": "otevreno",
+      "faze": "otevreno",
       "co": "Otevři a nech protéct",
       "co_en": "Open and let it drain"
      }
@@ -75,110 +180,52 @@
     "poznamka_en": "",
     "zdroj": "The Coffee Chronicler, upraveno s ChatGPT",
     "zdroj_en": "The Coffee Chronicler, adapted with ChatGPT",
-    "hodnocenych": 0,
-    "prumer": null
-   },
-   {
-    "id": "v60-dva-bloomy",
-    "porce": 1,
-    "stav": "neuplny",
-    "nazev": "V60 se dvěma bloomy",
-    "nazev_en": "Double bloom V60",
-    "kava_g": "",
-    "voda_g": "",
-    "mleti": "",
-    "teplota_c": "",
-    "celkem": "",
-    "kroky": [
-     {
-      "cas": "",
-      "ventil": "",
-      "co": "První bloom, asi 90 g vody",
-      "co_en": "First bloom, about 90 g of water"
-     },
-     {
-      "cas": "",
-      "ventil": "",
-      "co": "Druhý bloom, asi dalších 90 g vody",
-      "co_en": "Second bloom, about another 90 g of water"
-     },
-     {
-      "cas": "",
-      "ventil": "",
-      "co": "Dolij zbytek vody",
-      "co_en": "Pour the rest of the water"
-     }
-    ],
-    "poznamka": "Velmi chutnal, s obyčejnou konvicí. S husím krkem zatím nevyzkoušený. Gramy bloomů jsou po paměti, zbytek je potřeba dohledat ve videu.",
-    "poznamka_en": "Tasted very good, brewed with a regular kettle. Not tried with a gooseneck yet. Bloom weights are from memory, the rest needs checking in the video.",
-    "zdroj": "YouTube, název asi „The Most Foolproof V60 Recipe“",
-    "zdroj_en": "YouTube, title probably “The Most Foolproof V60 Recipe”",
+    "odkaz": "",
     "hodnocenych": 0,
     "prumer": null
    }
   ],
   "2": [
    {
-    "id": "500-ml",
+    "id": "zaklad-2",
+    "metoda": "switch",
     "porce": 2,
-    "stav": "vyzkouset",
-    "nazev": "500 ml",
-    "nazev_en": "500 ml",
-    "kava_g": "33",
-    "voda_g": "560",
+    "stav": "osvedceny",
+    "nazev": "Základ",
+    "nazev_en": "Basic",
+    "kava_g": "30",
+    "voda_g": "540",
     "mleti": "14",
     "teplota_c": "92",
+    "louhovani": "1:30",
     "celkem": "3:00–4:00",
+    "manipulace": "",
+    "manipulace_en": "",
     "kroky": [
      {
       "cas": "0:00",
-      "ventil": "otevreno",
+      "faze": "otevreno",
       "co": "Během 40–45 sekund pomalu nalij 280 g vody",
       "co_en": "Pour 280 g of water slowly over 40–45 seconds"
      },
      {
       "cas": "1:00",
-      "ventil": "zavreno",
-      "co": "Až první voda skoro proteče, zavři, dolij do 560 g a nech louhovat",
-      "co_en": "Once the first water has almost drained, close, top up to 560 g and let it steep"
+      "faze": "zavreno",
+      "co": "Až první voda skoro proteče, zavři, dolij do 540 g a nech louhovat",
+      "co_en": "Once the first water has almost drained, close, top up to 540 g and let it steep"
      },
      {
       "cas": "2:30",
-      "ventil": "otevreno",
+      "faze": "otevreno",
       "co": "Otevři a nech protéct",
       "co_en": "Open and let it drain"
      }
     ],
-    "poznamka": "Do zavřeného Switche se dolévá 280 g, potřebuje velikost 03.",
-    "poznamka_en": "You pour 280 g into the closed Switch, so it needs size 03.",
+    "poznamka": "Do zavřeného Switche 03 (360 ml) se dolévá jen 260 g, takže se tam vejde.",
+    "poznamka_en": "Only 260 g goes into the closed Switch 03 (360 ml), so it fits.",
     "zdroj": "The Coffee Chronicler, upraveno s ChatGPT",
     "zdroj_en": "The Coffee Chronicler, adapted with ChatGPT",
-    "hodnocenych": 0,
-    "prumer": null
-   },
-   {
-    "id": "zaklad-2",
-    "porce": 2,
-    "stav": "neuplny",
-    "nazev": "Základ",
-    "nazev_en": "Basic",
-    "kava_g": "30",
-    "voda_g": "480",
-    "mleti": "17",
-    "teplota_c": "90",
-    "celkem": "",
-    "kroky": [
-     {
-      "cas": "2:00",
-      "ventil": "otevreno",
-      "co": "Otevři a nech protéct",
-      "co_en": "Open and let it drain"
-     }
-    ],
-    "poznamka": "Pozor, 480 g se do zavřeného Switche najednou nevejde (velikost 03 má 360 ml). Chybí, jak vodu rozdělit.",
-    "poznamka_en": "Careful, 480 g does not fit into a closed Switch at once (size 03 holds 360 ml). How to split the water is still missing.",
-    "zdroj": "",
-    "zdroj_en": "",
+    "odkaz": "",
     "hodnocenych": 0,
     "prumer": null
    }
@@ -188,23 +235,50 @@
   {
    "datum": "2026-12-16",
    "kava": "Sakura (Kopi Bean)",
+   "metoda": "switch",
    "porce": "1",
    "recept": "zaklad-1",
    "kava_g": "15",
    "voda_g": "240",
    "mleti": "16",
    "teplota_c": "~90",
-   "otevreno": "2:00",
+   "konec_louhovani": "2:00",
    "celkem": "",
    "hodnoceni": "",
+   "manipulace": "",
    "chut": "jemná, ne kyselá",
    "libilo": "příjemná vůně",
    "nelibilo": "vodová",
    "zmena": "zkusit mletí 15",
+   "manipulace_en": "",
    "chut_en": "delicate, not sour",
    "libilo_en": "pleasant aroma",
    "nelibilo_en": "watery",
    "zmena_en": "try grind 15"
+  },
+  {
+   "datum": "2026-11-05",
+   "kava": "Sakura (Kopi Bean)",
+   "metoda": "aeropress",
+   "porce": "1",
+   "recept": "aeropress",
+   "kava_g": "15",
+   "voda_g": "250",
+   "mleti": "10",
+   "teplota_c": "",
+   "konec_louhovani": "2:30",
+   "celkem": "~3:10",
+   "hodnoceni": "",
+   "manipulace": "zakrouženo ve 2:00",
+   "chut": "nevýrazná, lehce hořká",
+   "libilo": "",
+   "nelibilo": "nepříjemná pachuť v puse",
+   "zmena": "ohlídat teplotu vody, asi byla moc horká",
+   "manipulace_en": "swirled at 2:00",
+   "chut_en": "flat, slightly bitter",
+   "libilo_en": "",
+   "nelibilo_en": "unpleasant aftertaste",
+   "zmena_en": "watch the water temperature, it was probably too hot"
   }
  ]
 }
