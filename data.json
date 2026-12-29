@@ -2,11 +2,29 @@
  "kavy": [
   {
    "nazev": "Sakura (Kopi Bean)",
-   "kratce": "Sakura"
+   "kratce": "Sakura",
+   "prazeno": "",
+   "stupen": "",
+   "stupen_en": "",
+   "puvod": "",
+   "puvod_en": "",
+   "zpracovani": "",
+   "zpracovani_en": "",
+   "tony": "",
+   "tony_en": ""
   },
   {
    "nazev": "Brazil Cerrado (AlzaCafé)",
-   "kratce": "Cerrado"
+   "kratce": "Cerrado",
+   "prazeno": "",
+   "stupen": "",
+   "stupen_en": "",
+   "puvod": "",
+   "puvod_en": "",
+   "zpracovani": "",
+   "zpracovani_en": "",
+   "tony": "",
+   "tony_en": ""
   }
  ],
  "nazvy": {
@@ -246,6 +264,7 @@
    "celkem": "",
    "hodnoceni": "",
    "vytazeni": "malo",
+   "prazeno": "",
    "manipulace": "",
    "chut": "jemná, ne kyselá",
    "libilo": "příjemná vůně",
@@ -271,6 +290,7 @@
    "celkem": "~3:10",
    "hodnoceni": "",
    "vytazeni": "",
+   "prazeno": "",
    "manipulace": "zakrouženo ve 2:00",
    "chut": "nevýrazná, lehce hořká",
    "libilo": "",

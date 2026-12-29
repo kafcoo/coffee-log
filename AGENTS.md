@@ -24,6 +24,27 @@ Opravu nebo dodatečné hodnocení staršího pokusu („dej té Sakuře čtyři
 
 Na stránce je tlačítko „Zapsat kávu“, které připraví text začínající „Zapiš pokus do coffee-log“. Názvy polí odpovídají sloupcům CSV. „Podle receptu“ znamená převzít konec louhování a manipulaci z receptu, jen když je recept uvádí. Co je „neuvedeno“, nech prázdné a znovu se na to neptej, výjimkou je káva. U nové kávy si ověř název a krátký název na tlačítko. Souhrn a potvrzení platí i tady.
 
+## Karta kávy z fotky
+
+Když Tomáš pošle fotku balíčku, vyplň podle ní kávu v `kavy.json`:
+
+1. Přepiš jen to, co je na fotce čitelné. Co tam není, nech prázdné. Nic nedoplňuj z paměti ani z webu, pokud o to Tomáš neřekne.
+2. `prazeno` je datum pražení současného balíčku. Datum minimální trvanlivosti to není. Když není jasné, které datum to je, zeptej se.
+3. Zkontroluj, jestli káva v seznamu už není. U nového balíčku stejné kávy uprav jen to, co se změnilo, hlavně `prazeno`. Starší pokusy neměň.
+4. Ukaž souhrn a počkej na potvrzení, pak spusť `python3 aktualizuj.py`, commitni a pushni se zprávou `Káva: <název>`.
+5. **Fotku nikdy neukládej do repozitáře**, ani dočasně.
+
+| Pole | Obsah |
+|---|---|
+| `nazev`, `kratce` | název s pražírnou v závorce a krátký název na tlačítko, povinné |
+| `prazeno` | RRRR-MM-DD |
+| `stupen` | stupeň pražení, třeba světlé nebo na filtr |
+| `puvod` | země, oblast, farma |
+| `zpracovani` | třeba promytá, naturální |
+| `tony` | chuťové tóny z balíčku, ne Tomášovo hodnocení |
+
+Ke `stupen`, `puvod`, `zpracovani` a `tony` patří i `*_en`, překlad doplň sám.
+
 ## Vytažení a ladění mletí
 
 Sloupec `vytazeni` říká, kterým směrem chuť ujela: `malo` (vodová, kyselá), `akorat`, `moc` (hořká, svíravá). Vyplň ho, jen když to z Tomášových slov plyne jednoznačně, jinak se zeptej nebo ho nech prázdný. Stránka z něj radí další mletí: `malo` o číslo jemněji (nižší číslo), `moc` o číslo hruběji. Vyplněná `zmena` má před touto radou přednost.
@@ -51,7 +72,7 @@ Půlky jsou v pořádku. Pro každý počet porcí platí: od 3 ohodnocených po
 - Když pokus s jiným mletím nebo teplotou dopadne líp než recept, navrhni recept upravit. Uprav ho až po Tomášově souhlasu a do `poznamka` napiš proč.
 - Nový recept přidej, jen když o to Tomáš řekne. Převzatý recept přepiš vlastními slovy a uveď `zdroj`, případně `odkaz`.
 - „Uprav recept Základ, mletí 14“ je běžný požadavek: ukaž starou a novou hodnotu, po potvrzení ulož stejně jako pokus.
-- Novou kávu přidej do `kavy.json` (`nazev` s pražírnou v závorce, `kratce` na tlačítko).
+- Novou kávu přidej do `kavy.json` podle části „Karta kávy z fotky“. Bez fotky stačí `nazev` a `kratce`, ostatní pole nech prázdná.
 
 ## Sloupce v pokusy.csv
 
@@ -69,6 +90,7 @@ Půlky jsou v pořádku. Pro každý počet porcí platí: od 3 ohodnocených po
 | `celkem` | m:ss, kdy byla káva hotová, přibližně `~3:10` |
 | `hodnoceni` | hvězdičky 1–5, půlka jako `4.5` |
 | `vytazeni` | `malo`, `akorat` nebo `moc` |
+| `prazeno` | datum pražení balíčku, opiš ho z `kavy.json`, u staršího pokusu jen když ho Tomáš řekne |
 | `manipulace` | bloom, kroužení, míchání a kdy |
 | `chut` | neutrální popis chuti |
 | `libilo`, `nelibilo`, `zmena` | Tomášovými slovy, krátce |

@@ -15,11 +15,13 @@ KONEC = {"v60": "louhováno do", "switch": "otevřeno", "aeropress": "stlačeno"
 FAZE = ("zavreno", "otevreno", "louhovani", "stlaceni", "bloom", "protekani", "")
 PARAMETRY = ["kava_g", "voda_g", "mleti", "teplota_c"]
 TEXTY = ["manipulace", "chut", "libilo", "nelibilo", "zmena"]
-SLOUPCE = (["datum", "kava", "metoda", "porce", "recept"] + PARAMETRY + ["konec_louhovani", "celkem", "hodnoceni", "vytazeni"]
+SLOUPCE = (["datum", "kava", "metoda", "porce", "recept"] + PARAMETRY + ["konec_louhovani", "celkem", "hodnoceni", "vytazeni", "prazeno"]
            + TEXTY + [t + "_en" for t in TEXTY])
 POLE_RECEPTU = (["id", "metoda", "porce", "stav", "nazev", "nazev_en"] + PARAMETRY
                 + ["louhovani", "celkem", "manipulace", "manipulace_en", "kroky",
                    "poznamka", "poznamka_en", "zdroj", "zdroj_en", "odkaz"])
+POLE_KAVY = ["nazev", "kratce", "prazeno", "stupen", "stupen_en", "puvod", "puvod_en",
+             "zpracovani", "zpracovani_en", "tony", "tony_en"]
 CISLO = r"\d+(\.\d+)?"
 CAS = r"\d+:[0-5]\d"
 FORMATY = {
@@ -31,10 +33,32 @@ FORMATY = {
 }
 
 
+def je_datum(x):
+    try:
+        return date.fromisoformat(x).isoformat() == x
+    except ValueError:
+        return False
+
+
 def nacti_kavy():
     kavy = json.loads((SLOZKA / "kavy.json").read_text(encoding="utf-8"))
-    if any(sorted(k) != ["kratce", "nazev"] or not all(k.values()) for k in kavy):
-        sys.exit("Nic se nezměnilo, oprav kavy.json: každá káva má mít vyplněné nazev a kratce")
+    chyby = []
+    for k in kavy:
+        kde = f"káva {k.get('nazev') or '?'}"
+        if sorted(k) != sorted(POLE_KAVY):
+            chyby.append(f"{kde}: nesedí pole: {', '.join(sorted(set(k) ^ set(POLE_KAVY)))}")
+            continue
+        if not k["nazev"] or not k["kratce"]:
+            chyby.append(f"{kde}: nazev a kratce musí být vyplněné")
+        if k["prazeno"] and not je_datum(k["prazeno"]):
+            chyby.append(f"{kde}: prazeno má být RRRR-MM-DD, je „{k['prazeno']}“")
+        for t in ("stupen", "puvod", "zpracovani", "tony"):
+            if bool(k[t]) != bool(k[t + "_en"]):
+                chyby.append(f"{kde}: {t} a {t}_en musí být vyplněné obě, nebo žádné")
+    if len({k.get("nazev") for k in kavy}) != len(kavy):
+        chyby.append("dvě kávy mají stejný nazev")
+    if chyby:
+        sys.exit("Nic se nezměnilo, oprav kavy.json:\n- " + "\n- ".join(chyby))
     return kavy
 
 
@@ -82,11 +106,10 @@ def nacti_pokusy(recepty, kavy):
                 chyby.append(f"{kde}: nesedí počet sloupců (text s čárkou patří do uvozovek)")
                 continue
             r = {k: v.strip() for k, v in r.items()}
-            try:
-                if date.fromisoformat(r["datum"]).isoformat() != r["datum"]:
-                    raise ValueError
-            except ValueError:
+            if not je_datum(r["datum"]):
                 chyby.append(f"{kde}: datum má být RRRR-MM-DD, je „{r['datum']}“")
+            elif r["prazeno"] and (not je_datum(r["prazeno"]) or r["prazeno"] > r["datum"]):
+                chyby.append(f"{kde}: prazeno má být RRRR-MM-DD a ne později než pokus, je „{r['prazeno']}“")
             for povinne in ("kava", "metoda", "porce"):
                 if not r[povinne]:
                     chyby.append(f"{kde}: chybí {povinne}")

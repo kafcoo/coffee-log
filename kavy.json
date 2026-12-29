@@ -1,4 +1,28 @@
 [
- {"nazev": "Sakura (Kopi Bean)", "kratce": "Sakura"},
- {"nazev": "Brazil Cerrado (AlzaCafé)", "kratce": "Cerrado"}
+ {
+  "nazev": "Sakura (Kopi Bean)",
+  "kratce": "Sakura",
+  "prazeno": "",
+  "stupen": "",
+  "stupen_en": "",
+  "puvod": "",
+  "puvod_en": "",
+  "zpracovani": "",
+  "zpracovani_en": "",
+  "tony": "",
+  "tony_en": ""
+ },
+ {
+  "nazev": "Brazil Cerrado (AlzaCafé)",
+  "kratce": "Cerrado",
+  "prazeno": "",
+  "stupen": "",
+  "stupen_en": "",
+  "puvod": "",
+  "puvod_en": "",
+  "zpracovani": "",
+  "zpracovani_en": "",
+  "tony": "",
+  "tony_en": ""
+ }
 ]
