@@ -3,11 +3,13 @@
   {
    "nazev": "Sakura (Kopi Bean)",
    "kratce": "Sakura",
+   "dopita": false,
    "prazeno": "",
    "stupen": "",
    "stupen_en": "",
    "puvod": "",
    "puvod_en": "",
+   "odruda": "",
    "zpracovani": "",
    "zpracovani_en": "",
    "tony": "",
@@ -16,15 +18,32 @@
   {
    "nazev": "Brazil Cerrado (AlzaCafé)",
    "kratce": "Cerrado",
+   "dopita": false,
    "prazeno": "",
    "stupen": "",
    "stupen_en": "",
    "puvod": "",
    "puvod_en": "",
+   "odruda": "",
    "zpracovani": "",
    "zpracovani_en": "",
    "tony": "",
    "tony_en": ""
+  },
+  {
+   "nazev": "Mexico SHG EP Dragon (Kopi Bean)",
+   "kratce": "Mexico",
+   "dopita": true,
+   "prazeno": "2026-11-04",
+   "stupen": "3 z 5, na espresso",
+   "stupen_en": "3 out of 5, for espresso",
+   "puvod": "Mexiko, Chiapas",
+   "puvod_en": "Mexico, Chiapas",
+   "odruda": "Bourbon, Caturra",
+   "zpracovani": "naturální (suché)",
+   "zpracovani_en": "natural (dry)",
+   "tony": "červené ovoce, grep, skořice",
+   "tony_en": "red berries, grapefruit, cinnamon"
   }
  ],
  "nazvy": {

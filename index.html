@@ -141,7 +141,7 @@ const T = {
     mleti: "Mletí", teplota: "Teplota vody", pomer: "Poměr", louhovani: "Louhování", celkem: "Celkem", manipulace: "Bloom a kroužení", nevime: "neuvedeno",
     faze: { zavreno: "Zavřeno", otevreno: "Otevřeno", louhovani: "Louhuje se", stlaceni: "Stlačit", bloom: "Bloom", protekani: "Protéká" },
     konec: { v60: "louhováno do", switch: "otevřeno", aeropress: "stlačeno" },
-    prazeno: "Praženo", stupen: "Stupeň pražení", puvod: "Původ", zpracovani: "Zpracování", tony: "Chuťové tóny",
+    prazeno: "Praženo", stupen: "Stupeň pražení", odruda: "Odrůda", dopita: "Dopitá, teď ji doma nemám.", puvod: "Původ", zpracovani: "Zpracování", tony: "Chuťové tóny",
     stari: n => n === 0 ? "dnes" : n === 1 ? "včera" : `před ${n} dny`, poPrazeni: n => `${n} ${n === 1 ? "den" : n > 1 && n < 5 ? "dny" : "dní"} po pražení`,
     prazdnaKarta: "Karta je zatím prázdná. Vyfoť balíček a pošli fotku agentovi, vyplní ji.",
     priste: "Příště", ladeni: "Ladění mletí", odJemneho: "Od nejjemnějšího po nejhrubší.", nejlepsi: "zatím nejlepší",
@@ -164,7 +164,7 @@ const T = {
     mleti: "Grind", teplota: "Water temperature", pomer: "Ratio", louhovani: "Steeping", celkem: "Total", manipulace: "Bloom and swirl", nevime: "not noted",
     faze: { zavreno: "Closed", otevreno: "Open", louhovani: "Steeping", stlaceni: "Press", bloom: "Bloom", protekani: "Draining" },
     konec: { v60: "steeped until", switch: "opened", aeropress: "pressed" },
-    prazeno: "Roasted", stupen: "Roast level", puvod: "Origin", zpracovani: "Process", tony: "Tasting notes",
+    prazeno: "Roasted", stupen: "Roast level", odruda: "Variety", dopita: "Finished, not at home right now.", puvod: "Origin", zpracovani: "Process", tony: "Tasting notes",
     stari: n => n === 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`, poPrazeni: n => `${n} ${n === 1 ? "day" : "days"} after roasting`,
     prazdnaKarta: "This card is still empty. Take a photo of the bag and send it to the agent to fill it in.",
     priste: "Next time", ladeni: "Dialling in the grind", odJemneho: "From finest to coarsest.", nejlepsi: "best so far",
@@ -266,11 +266,12 @@ function karta(k) {
   const udaj = (nazev, hodnota, trida) => { if (hodnota) dl.append(el("div", trida, el("dt", "", nazev), el("dd", "", hodnota))); };
   if (k.prazeno) {
     const n = dniMezi(k.prazeno, dnes());
-    udaj(t.prazeno, datum(k.prazeno) + (n >= 0 ? ` (${t.stari(n)})` : ""), "siroky");
+    udaj(t.prazeno, datum(k.prazeno) + (n >= 0 && !k.dopita ? ` (${t.stari(n)})` : ""), "siroky");
   }
   for (const pole of ["stupen", "puvod", "zpracovani"]) udaj(t[pole], text(k, pole));
+  udaj(t.odruda, k.odruda);
   udaj(t.tony, text(k, "tony"), "siroky");
-  return el("section", "karta", el("h2", "", k.nazev), dl.children.length ? dl : el("p", "stav", t.prazdnaKarta));
+  return el("section", "karta", el("h2", "", k.nazev), k.dopita ? el("p", "stav", t.dopita) : "", dl.children.length ? dl : el("p", "stav", t.prazdnaKarta));
 }
 function pokus(p) {
   const t = T[jazyk];
@@ -355,8 +356,8 @@ function formular(r, hotovo) {
     kavaG: vstup(cislo(r.kava_g), "decimal"), vodaG: vstup(cislo(r.voda_g), "decimal"),
     jinak: vstup(), libilo: vstup(), nelibilo: vstup(), priste: vstup(),
   };
-  for (const [h, n] of [["", t.vyberKavu], ...data.kavy.map(k => [k.nazev, k.nazev]), ["jina", t.jina]]) f.kava.append(new Option(n, h));
-  f.kava.value = volba.kava;
+  for (const [h, n] of [["", t.vyberKavu], ...data.kavy.filter(k => !k.dopita).map(k => [k.nazev, k.nazev]), ["jina", t.jina]]) f.kava.append(new Option(n, h));
+  if (data.kavy.some(k => k.nazev === volba.kava && !k.dopita)) f.kava.value = volba.kava;
   const poleJina = pole(t.jinaNazev, f.jina);
 
   const napoveda = el("p", "napoveda");

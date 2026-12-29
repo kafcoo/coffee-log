@@ -20,7 +20,7 @@ SLOUPCE = (["datum", "kava", "metoda", "porce", "recept"] + PARAMETRY + ["konec_
 POLE_RECEPTU = (["id", "metoda", "porce", "stav", "nazev", "nazev_en"] + PARAMETRY
                 + ["louhovani", "celkem", "manipulace", "manipulace_en", "kroky",
                    "poznamka", "poznamka_en", "zdroj", "zdroj_en", "odkaz"])
-POLE_KAVY = ["nazev", "kratce", "prazeno", "stupen", "stupen_en", "puvod", "puvod_en",
+POLE_KAVY = ["nazev", "kratce", "dopita", "prazeno", "odruda", "stupen", "stupen_en", "puvod", "puvod_en",
              "zpracovani", "zpracovani_en", "tony", "tony_en"]
 CISLO = r"\d+(\.\d+)?"
 CAS = r"\d+:[0-5]\d"
@@ -50,6 +50,8 @@ def nacti_kavy():
             continue
         if not k["nazev"] or not k["kratce"]:
             chyby.append(f"{kde}: nazev a kratce musí být vyplněné")
+        if not isinstance(k["dopita"], bool):
+            chyby.append(f"{kde}: dopita má být true nebo false")
         if k["prazeno"] and not je_datum(k["prazeno"]):
             chyby.append(f"{kde}: prazeno má být RRRR-MM-DD, je „{k['prazeno']}“")
         for t in ("stupen", "puvod", "zpracovani", "tony"):
@@ -59,7 +61,7 @@ def nacti_kavy():
         chyby.append("dvě kávy mají stejný nazev")
     if chyby:
         sys.exit("Nic se nezměnilo, oprav kavy.json:\n- " + "\n- ".join(chyby))
-    return kavy
+    return sorted(kavy, key=lambda k: k["dopita"])  # dopité až na konec
 
 
 def nacti_recepty():

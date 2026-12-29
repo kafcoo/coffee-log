@@ -37,8 +37,10 @@ Když Tomáš pošle fotku balíčku, vyplň podle ní kávu v `kavy.json`:
 | Pole | Obsah |
 |---|---|
 | `nazev`, `kratce` | název s pražírnou v závorce a krátký název na tlačítko, povinné |
+| `dopita` | `true`, když ji Tomáš už nemá, jinak `false`. Dopitá káva zůstává v seznamu, jen se nenabízí v rychlém zápisu. Při novém nákupu změň na `false` a uprav `prazeno` |
 | `prazeno` | RRRR-MM-DD |
-| `stupen` | stupeň pražení, třeba světlé nebo na filtr |
+| `odruda` | třeba Bourbon, Caturra, bez překladu |
+| `stupen` | stupeň pražení, třeba světlé nebo `3 z 5`, i s tím, na co je káva určená |
 | `puvod` | země, oblast, farma |
 | `zpracovani` | třeba promytá, naturální |
 | `tony` | chuťové tóny z balíčku, ne Tomášovo hodnocení |
@@ -72,7 +74,7 @@ Půlky jsou v pořádku. Pro každý počet porcí platí: od 3 ohodnocených po
 - Když pokus s jiným mletím nebo teplotou dopadne líp než recept, navrhni recept upravit. Uprav ho až po Tomášově souhlasu a do `poznamka` napiš proč.
 - Nový recept přidej, jen když o to Tomáš řekne. Převzatý recept přepiš vlastními slovy a uveď `zdroj`, případně `odkaz`.
 - „Uprav recept Základ, mletí 14“ je běžný požadavek: ukaž starou a novou hodnotu, po potvrzení ulož stejně jako pokus.
-- Novou kávu přidej do `kavy.json` podle části „Karta kávy z fotky“. Bez fotky stačí `nazev` a `kratce`, ostatní pole nech prázdná.
+- Novou kávu přidej do `kavy.json` podle části „Karta kávy z fotky“. Bez fotky stačí `nazev`, `kratce` a `dopita`, ostatní pole nech prázdná.
 
 ## Sloupce v pokusy.csv
 
