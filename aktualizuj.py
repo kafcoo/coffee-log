@@ -15,7 +15,7 @@ KONEC = {"v60": "louhováno do", "switch": "otevřeno", "aeropress": "stlačeno"
 FAZE = ("zavreno", "otevreno", "louhovani", "stlaceni", "bloom", "protekani", "")
 PARAMETRY = ["kava_g", "voda_g", "mleti", "teplota_c"]
 TEXTY = ["manipulace", "chut", "libilo", "nelibilo", "zmena"]
-SLOUPCE = (["datum", "kava", "metoda", "porce", "recept"] + PARAMETRY + ["konec_louhovani", "celkem", "hodnoceni"]
+SLOUPCE = (["datum", "kava", "metoda", "porce", "recept"] + PARAMETRY + ["konec_louhovani", "celkem", "hodnoceni", "vytazeni"]
            + TEXTY + [t + "_en" for t in TEXTY])
 POLE_RECEPTU = (["id", "metoda", "porce", "stav", "nazev", "nazev_en"] + PARAMETRY
                 + ["louhovani", "celkem", "manipulace", "manipulace_en", "kroky",
@@ -27,6 +27,7 @@ FORMATY = {
     "mleti": CISLO + r"(\+\d+)?",  # 7+2 = číslo 7 a 2 kliky navíc
     "teplota_c": f"~?{CISLO}(–{CISLO})?", "louhovani": CAS, "konec_louhovani": CAS,
     "celkem": f"~?{CAS}(–{CAS})?", "hodnoceni": r"([1-4](\.5)?|5)",
+    "vytazeni": "malo|akorat|moc",
 }
 
 
@@ -162,7 +163,8 @@ def parametry(x):
 
 
 def readme(data):
-    r = ["# Kávový deník", "",
+    r = ["# Coffee Log", "",
+         "Můj kávový deník, stránka: https://kafcoo.github.io/coffee-log/", "",
          "Mlýnek Timemore C5 Pro. Přehled se generuje z [pokusy.csv](pokusy.csv) a [recepty.json](recepty.json).", ""]
     for porce, nadpis in ((1, "1 porce"), (2, "2 porce")):
         r += [f"## {nadpis}", ""]

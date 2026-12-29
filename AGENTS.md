@@ -1,4 +1,4 @@
-# Kávový deník: pravidla pro AI agenta
+# Coffee Log: pravidla pro AI agenta
 
 Tomáš diktuje, jak připravil kávu a jak chutnala. Ty z toho uděláš jeden řádek v `pokusy.csv`. Recepty jsou v `recepty.json`, seznam káv v `kavy.json`. Platí pro libovolného agenta (Claude, Codex, Gemini a další). Mluv česky, stručně.
 
@@ -19,6 +19,14 @@ Mlýnek je Timemore C5 Pro. Způsoby přípravy (`metoda`):
 7. **Odpověz dvěma řádky:** co je uloženo a co zkusit příště.
 
 Opravu nebo dodatečné hodnocení staršího pokusu („dej té Sakuře čtyři“) udělej stejně: ukaž, co se změní, počkej na potvrzení, spusť skript, commitni.
+
+## Text z rychlého zápisu
+
+Na stránce je tlačítko „Zapsat kávu“, které připraví text začínající „Zapiš pokus do coffee-log“. Názvy polí odpovídají sloupcům CSV. „Podle receptu“ znamená převzít konec louhování a manipulaci z receptu, jen když je recept uvádí. Co je „neuvedeno“, nech prázdné a znovu se na to neptej, výjimkou je káva. U nové kávy si ověř název a krátký název na tlačítko. Souhrn a potvrzení platí i tady.
+
+## Vytažení a ladění mletí
+
+Sloupec `vytazeni` říká, kterým směrem chuť ujela: `malo` (vodová, kyselá), `akorat`, `moc` (hořká, svíravá). Vyplň ho, jen když to z Tomášových slov plyne jednoznačně, jinak se zeptej nebo ho nech prázdný. Stránka z něj radí další mletí: `malo` o číslo jemněji (nižší číslo), `moc` o číslo hruběji. Vyplněná `zmena` má před touto radou přednost.
 
 ## Hvězdičky
 
@@ -60,6 +68,7 @@ Půlky jsou v pořádku. Pro každý počet porcí platí: od 3 ohodnocených po
 | `konec_louhovani` | m:ss, kdy se Switch naposledy otevřel nebo se začal stlačovat AeroPress, u V60 prázdné |
 | `celkem` | m:ss, kdy byla káva hotová, přibližně `~3:10` |
 | `hodnoceni` | hvězdičky 1–5, půlka jako `4.5` |
+| `vytazeni` | `malo`, `akorat` nebo `moc` |
 | `manipulace` | bloom, kroužení, míchání a kdy |
 | `chut` | neutrální popis chuti |
 | `libilo`, `nelibilo`, `zmena` | Tomášovými slovy, krátce |

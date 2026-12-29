@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Kávový deník</title>
+<title>Coffee Log</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5h26L19 21v6h-6v-6z' fill='%234a2a18'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -88,6 +88,36 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .pokus p { margin-top: .25rem; }
 dl { margin: .5rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .15rem .9rem; }
 dt { color: var(--tlumeny); } dd { margin: 0; }
+/* Ladění mletí: řádky od nejjemnějšího, nejlepší má proužek. */
+.ladeni { list-style: none; margin: .5rem 0 1.2rem; padding: 0; }
+.ladeni li { display: flex; flex-wrap: wrap; gap: .1rem 1rem; align-items: baseline; padding: .45rem .8rem; border-left: 5px solid var(--linka); background: var(--list); margin-top: 3px; }
+.ladeni li.nej { border-color: var(--akcent); }
+.ladeni b { min-width: 6.2rem; font-variant-numeric: tabular-nums; }
+.titulek { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.hlavni { background: var(--text); color: var(--pozadi); font-weight: 700; padding: 0 1.1rem; border-radius: 10px; white-space: nowrap; }
+.vedlejsi { border: 1px solid var(--linka); padding: 0 1.1rem; border-radius: 10px; }
+/* Rychlý zápis */
+dialog { width: min(34rem, 100%); max-width: 100%; max-height: 100dvh; margin: auto; padding: 1.2rem 1.1rem 1.6rem; border: 0; border-radius: 14px; background: var(--pozadi); color: var(--text); }
+dialog::backdrop { background: rgb(26 17 11 / .6); }
+dialog h2 { margin: 0; }
+.pole { display: block; margin-top: 1rem; min-width: 0; border: 0; padding: 0; }
+.pole[hidden] { display: none; }
+.pole > span, .pole > legend { display: block; padding: 0; margin-bottom: .25rem; color: var(--tlumeny); }
+.pole input, .pole select, .pole textarea { font: inherit; width: 100%; min-width: 0; min-height: 44px; padding: .4rem .7rem; color: var(--text); background: var(--list); border: 1px solid var(--linka); border-radius: 10px; }
+.pole input:focus-visible, .pole select:focus-visible, .pole textarea:focus-visible { outline: 3px solid var(--akcent); outline-offset: 1px; }
+.dvojice { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .9rem; }
+.vyber { display: flex; flex-wrap: wrap; gap: .4rem; }
+.vyber button { flex: 1 1 auto; border: 1px solid var(--linka); border-radius: 10px; padding: 0 .8rem; background: var(--list); }
+.vyber button[aria-pressed=true] { background: var(--text); color: var(--pozadi); font-weight: 700; }
+.znamkovani button { flex: 1 1 0; padding: 0; font-size: 1.6rem; line-height: 1; color: var(--linka); }
+.znamkovani button:not(:last-child)[aria-pressed=true] { background: var(--list); }
+.znamkovani button.plna, .znamkovani button.plna[aria-pressed=true] { color: var(--akcent); }
+.znamkovani button:last-child { font-size: 1.15rem; color: var(--text); }
+.znamkovani button:last-child[aria-pressed=true] { color: var(--pozadi); }
+.chute { display: grid; grid-template-columns: 1fr .8fr 1fr; }
+.chute button { padding: .35rem .4rem; line-height: 1.25; }
+.napoveda { min-height: 1.45em; margin-top: .3rem; color: var(--tlumeny); }
+.akce { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 </style>
 </head>
 <body>
@@ -103,22 +133,42 @@ dt { color: var(--tlumeny); } dd { margin: 0; }
 <script>
 const METODY = { v60: "V60", switch: "Hario Switch", aeropress: "AeroPress" };
 const T = {
-  cs: { titul: "Kávový deník", porce: { 1: "1 porce", 2: "2 porce" }, vsechny: "Všechny kávy",
+  cs: { titul: "Coffee Log", porce: { 1: "1 porce", 2: "2 porce" }, vsechny: "Všechny kávy",
     osvedceny: "osvědčený", vyzkouset: "neověřený", neuplny: "chybí údaje", ze5: "z 5", zdroj: "Zdroj",
     mleti: "Mletí", teplota: "Teplota vody", pomer: "Poměr", louhovani: "Louhování", celkem: "Celkem", manipulace: "Bloom a kroužení", nevime: "neuvedeno",
     faze: { zavreno: "Zavřeno", otevreno: "Otevřeno", louhovani: "Louhuje se", stlaceni: "Stlačit", bloom: "Bloom", protekani: "Protéká" },
     konec: { v60: "louhováno do", switch: "otevřeno", aeropress: "stlačeno" },
-    priste: "Příště", nejlepsi: "Nejlepší pokus", pokusy: "Pokusy s tímto receptem", bez: "bez hodnocení",
+    priste: "Příště", ladeni: "Ladění mletí", odJemneho: "Od nejjemnějšího po nejhrubší.", nejlepsi: "zatím nejlepší",
+    vytazeni: { malo: "vodová nebo kyselá", akorat: "akorát", moc: "hořká nebo svíravá" },
+    rada: { malo: m => `zkusit jemnější mletí ${m}`, moc: m => `zkusit hrubší mletí ${m}`, akorat: m => `zůstat u mletí ${m}`,
+      zkuseno: m => `mletí ${m} už máš vyzkoušené, změnit teplotu` },
+    zapsat: "Zapsat kávu", predvyplneno: "Vyplněné je to podle receptu. Oprav, co bylo jinak.", datum: "Datum", vyberKavu: "Vyber kávu", jina: "Jiná káva", jinaNazev: "Název a pražírna",
+    kliky: "Kliky navíc", kavaG: "Káva (g)", vodaG: "Voda (g)", hodnoceni: "Hvězdičky", pul: "Půlka navíc", jaka: "Jaká byla?",
+    stupnice: ["", "vylít", "nepovedla se", "dá se pít, něco jí chybí", "velmi dobrá, drobnost bych změnil", "přesně takhle ji chci"],
+    jinak: "Co bylo v postupu jinak", coLibilo: "Co se líbilo", coNelibilo: "Co se nelíbilo", coPriste: "Co příště změnit",
+    proAgenta: "Text pro agenta", kopirovat: "Zkopírovat", sdilet: "Sdílet", zavrit: "Zavřít",
+    zkopirovano: "Zkopírováno. Vlož to agentovi, uloží se to až po jeho zápisu.", nezkopirovano: "Kopírování nevyšlo. Text je označený, zkopíruj ho ručně.",
+    pokusy: "Pokusy s tímto receptem", bez: "bez hodnocení",
     cca: "cca ", chut: "Chuť", libilo: "Líbilo se", nelibilo: "Nelíbilo se", zmena: "Příště",
     zadny: k => k ? `S kávou ${k} tu zatím žádný pokus není.` : "Zatím tu žádný pokus není.",
     metoda: "Způsob přípravy", pocet: "Počet porcí", kava: "Káva", recepty: "Recepty",
     chyba: "Data se nenačetla. Zkontroluj připojení a načti stránku znovu." },
-  en: { titul: "Coffee log", porce: { 1: "1 cup", 2: "2 cups" }, vsechny: "All coffees",
+  en: { titul: "Coffee Log", porce: { 1: "1 cup", 2: "2 cups" }, vsechny: "All coffees",
     osvedceny: "works well", vyzkouset: "untested", neuplny: "details missing", ze5: "out of 5", zdroj: "Source",
     mleti: "Grind", teplota: "Water temperature", pomer: "Ratio", louhovani: "Steeping", celkem: "Total", manipulace: "Bloom and swirl", nevime: "not noted",
     faze: { zavreno: "Closed", otevreno: "Open", louhovani: "Steeping", stlaceni: "Press", bloom: "Bloom", protekani: "Draining" },
     konec: { v60: "steeped until", switch: "opened", aeropress: "pressed" },
-    priste: "Next time", nejlepsi: "Best brew", pokusy: "Brews with this recipe", bez: "not rated",
+    priste: "Next time", ladeni: "Dialling in the grind", odJemneho: "From finest to coarsest.", nejlepsi: "best so far",
+    vytazeni: { malo: "watery or sour", akorat: "just right", moc: "bitter or astringent" },
+    rada: { malo: m => `try a finer grind, ${m}`, moc: m => `try a coarser grind, ${m}`, akorat: m => `stay at grind ${m}`,
+      zkuseno: m => `you already tried grind ${m}, change the temperature` },
+    zapsat: "Log a brew", predvyplneno: "Filled in from the recipe. Correct whatever was different.", datum: "Date", vyberKavu: "Choose a coffee", jina: "Another coffee", jinaNazev: "Name and roaster",
+    kliky: "Extra clicks", kavaG: "Coffee (g)", vodaG: "Water (g)", hodnoceni: "Stars", pul: "Extra half", jaka: "How was it?",
+    stupnice: ["", "pour it out", "did not work", "drinkable, something is missing", "very good, one small change", "exactly how I want it"],
+    jinak: "What you did differently", coLibilo: "What you liked", coNelibilo: "What you disliked", coPriste: "What to change next time",
+    proAgenta: "Text for the agent (in Czech)", kopirovat: "Copy", sdilet: "Share", zavrit: "Close",
+    zkopirovano: "Copied. Paste it to the agent, it is saved only once the agent records it.", nezkopirovano: "Copying failed. The text is selected, copy it by hand.",
+    pokusy: "Brews with this recipe", bez: "not rated",
     cca: "about ", chut: "Taste", libilo: "Liked", nelibilo: "Disliked", zmena: "Next time",
     zadny: k => k ? `No brews with ${k} yet.` : "No brews yet.",
     metoda: "Brewing method", pocet: "Cups", kava: "Coffee", recepty: "Recipes",
@@ -193,7 +243,9 @@ function recept(r) {
     zdroj = el("p", "zdroj", t.zdroj + ": ");
     if (r.odkaz) { const o = el("a", "", text(r, "zdroj")); o.href = r.odkaz; zdroj.append(o); } else zdroj.append(text(r, "zdroj"));
   }
-  return [el("h2", "", text(r, "nazev")), stav(r),
+  const zapsat = el("button", "hlavni", t.zapsat);
+  zapsat.onclick = () => otevriZapis(r);
+  return [el("div", "titulek", el("h2", "", text(r, "nazev")), zapsat), stav(r),
     r.kava_g && r.voda_g ? el("p", "pomer", `${cislo(r.kava_g)} g / ${cislo(r.voda_g)} g`) : "", dl, prubeh(r),
     el("ol", "kroky", ...r.kroky.map(k => el("li", "", k.cas ? el("b", "", k.cas) : "", el("span", "", text(k, "co"))))),
     r.poznamka ? el("p", "poznamka", text(r, "poznamka")) : "", zdroj];
@@ -214,10 +266,141 @@ function pokus(p) {
 }
 function souhrn(pokusy) {
   const t = T[jazyk], ramecky = [];
-  const nejlepsi = pokusy.filter(p => p.hodnoceni).sort((a, b) => b.hodnoceni - a.hodnoceni)[0];
-  if (nejlepsi) ramecky.push(el("p", "priste", t.nejlepsi, el("strong", "", nejlepsi.mleti ? `${t.mleti} ${mleti(nejlepsi.mleti)} ` : "", hvezdy(Number(nejlepsi.hodnoceni))), `${nejlepsi.kava}, ${datum(nejlepsi.datum)}`));
-  if (pokusy[0]?.zmena) ramecky.push(el("p", "priste", t.priste, el("strong", "", text(pokusy[0], "zmena")), `${pokusy[0].kava}, ${datum(pokusy[0].datum)}`));
-  return ramecky;
+  // Vlastní poznámka má přednost před radou dopočítanou z chuti.
+  const co = pokusy[0] && (text(pokusy[0], "zmena") || rada(pokusy));
+  if (co) ramecky.push(el("p", "priste", t.priste, el("strong", "", co), `${pokusy[0].kava}, ${datum(pokusy[0].datum)}`));
+  return [...ramecky, ...ladeni(pokusy)];
+}
+function rada(pokusy) {
+  const p = pokusy[0], t = T[jazyk];
+  if (!p.mleti || !p.vytazeni) return "";
+  if (p.vytazeni === "akorat") return t.rada.akorat(mleti(p.mleti));
+  // Nižší číslo na mlýnku je jemnější.
+  const [zaklad, kliky] = p.mleti.split("+");
+  const novy = Number(zaklad) + (p.vytazeni === "malo" ? -1 : 1);
+  if (novy < 0) return "";
+  const nove = novy + (kliky ? "+" + kliky : "");
+  const zkuseno = pokusy.some(x => x.kava === p.kava && x.mleti === nove);
+  return t.rada[zkuseno ? "zkuseno" : p.vytazeni](mleti(nove));
+}
+function ladeni(pokusy) {
+  const t = T[jazyk], casti = [];
+  const poradi = m => { const [z, k] = m.split("+").map(Number); return z * 100 + (k || 0); };
+  for (const kava of new Set(pokusy.filter(p => p.mleti).map(p => p.kava))) {
+    const jeji = pokusy.filter(p => p.kava === kava && p.mleti);
+    const radky = [...new Set(jeji.map(p => p.mleti))].sort((a, b) => poradi(a) - poradi(b)).map(m => {
+      const sem = jeji.filter(p => p.mleti === m), znamky = sem.filter(p => p.hodnoceni).map(p => Number(p.hodnoceni));
+      return { m, znamky, prumer: znamky.reduce((a, b) => a + b, 0) / znamky.length, chut: sem.find(p => p.vytazeni)?.vytazeni };
+    });
+    // Nejlepší má smysl vyhlásit až ze dvou různých ohodnocených mletí.
+    const hodnocene = radky.filter(r => r.znamky.length).sort((a, b) => b.prumer - a.prumer || b.znamky.length - a.znamky.length);
+    const nej = hodnocene.length > 1 ? hodnocene[0] : null;
+    casti.push(el("h3", "", kava), el("ul", "ladeni", ...radky.map(r => {
+      const prumer = Math.round(r.prumer * 10) / 10;
+      return el("li", r === nej ? "nej" : "", el("b", "", mleti(r.m)),
+        r.znamky.length ? el("span", "", hvezdy(prumer), ` ${cislo(prumer)} (${r.znamky.length}×)`) : el("span", "stav", t.bez),
+        r.chut ? el("span", "", t.vytazeni[r.chut]) : "", r === nej ? el("strong", "", t.nejlepsi) : "");
+    })));
+  }
+  return casti.length ? [el("h2", "nadpis-pokusy", t.ladeni), el("p", "stav", t.odJemneho), ...casti] : [];
+}
+
+let zapis = null;  // rozepsaný zápis přežije zavření okna, po zkopírování se příště začne znovu
+function otevriZapis(r) {
+  if (!zapis || zapis.klic !== r.id + jazyk + volba.kava || zapis.hotovo) {
+    zapis?.okno.remove();
+    zapis = { klic: r.id + jazyk + volba.kava, hotovo: false };
+    zapis.okno = formular(r, () => { zapis.hotovo = true; });
+    document.body.append(zapis.okno);
+  }
+  zapis.okno.showModal();
+}
+function formular(r, hotovo) {
+  const t = T[jazyk], stavy = { hvezd: 0, pul: false, vytazeni: "" };
+  const okno = el("dialog"), nadpis = el("h2", "", t.zapsat);
+  nadpis.id = "nadpis-zapisu";
+  okno.setAttribute("aria-labelledby", nadpis.id);
+  const vstup = (hodnota = "", rezim = "text", typ = "text") => {
+    const i = el("input"); i.type = typ; i.inputMode = rezim; i.value = hodnota; i.autocomplete = "off"; return i;
+  };
+  const pole = (nazev, i) => el("label", "pole", el("span", "", nazev), i);
+  const skupina = (nazev, ...deti) => el("fieldset", "pole", el("legend", "", nazev), ...deti);
+  const [zaklad, kliky] = r.mleti.split("+");
+  const f = {
+    datum: vstup(new Date().toLocaleDateString("sv-SE"), "text", "date"), kava: el("select"), jina: vstup(),
+    mleti: vstup(cislo(zaklad), "decimal"), kliky: vstup(kliky, "numeric"), teplota: vstup(cislo(r.teplota_c), "decimal"),
+    kavaG: vstup(cislo(r.kava_g), "decimal"), vodaG: vstup(cislo(r.voda_g), "decimal"),
+    jinak: vstup(), libilo: vstup(), nelibilo: vstup(), priste: vstup(),
+  };
+  for (const [h, n] of [["", t.vyberKavu], ...data.kavy.map(k => [k.nazev, k.nazev]), ["jina", t.jina]]) f.kava.append(new Option(n, h));
+  f.kava.value = volba.kava;
+  const poleJina = pole(t.jinaNazev, f.jina);
+
+  const napoveda = el("p", "napoveda");
+  napoveda.setAttribute("aria-live", "polite");
+  const hvezdicky = [1, 2, 3, 4, 5].map(n => {
+    const b = el("button", "", "★");
+    b.setAttribute("aria-label", `${n} ${t.ze5}`);
+    b.onclick = () => { stavy.hvezd = stavy.hvezd === n ? 0 : n; obnov(); };
+    return b;
+  });
+  const pulka = el("button", "", "+½");
+  pulka.setAttribute("aria-label", t.pul);
+  pulka.onclick = () => { stavy.pul = !stavy.pul; obnov(); };
+  const chute = Object.entries(t.vytazeni).map(([k, n]) => {
+    const b = el("button", "", n);
+    b.onclick = () => { stavy.vytazeni = stavy.vytazeni === k ? "" : k; obnov(); };
+    b.dataset.chut = k;
+    return b;
+  });
+  const vystup = el("textarea"), zprava = el("p", "napoveda");
+  vystup.readOnly = true; vystup.rows = 7;
+  zprava.setAttribute("role", "status");
+
+  function obnov() {
+    poleJina.hidden = f.kava.value !== "jina";
+    if (stavy.hvezd === 0 || stavy.hvezd === 5) stavy.pul = false;
+    hvezdicky.forEach((b, i) => { b.className = i < stavy.hvezd ? "plna" : ""; b.setAttribute("aria-pressed", i + 1 === stavy.hvezd); });
+    pulka.disabled = stavy.hvezd === 0 || stavy.hvezd === 5;
+    pulka.setAttribute("aria-pressed", stavy.pul);
+    chute.forEach(b => b.setAttribute("aria-pressed", b.dataset.chut === stavy.vytazeni));
+    napoveda.textContent = t.stupnice[stavy.hvezd];
+    const h = i => i.value.trim(), tecka = i => h(i).replace(",", ".");
+    const radky = [
+      ["Datum", h(f.datum)], ["Káva", f.kava.value === "jina" ? h(f.jina) && `${h(f.jina)} (nová)` : f.kava.value],
+      ["Recept", `${r.id} (${METODY[r.metoda]}, porce ${r.porce})`],
+      ["Gramy kávy", tecka(f.kavaG)], ["Gramy vody", tecka(f.vodaG)],
+      ["Mletí", tecka(f.mleti) + (tecka(f.mleti) && Number(h(f.kliky)) ? "+" + h(f.kliky) : "")], ["Teplota °C", tecka(f.teplota)],
+      ["Hvězdičky", stavy.hvezd ? String(stavy.hvezd + (stavy.pul ? .5 : 0)) : ""], ["Vytažení", stavy.vytazeni],
+      ["Postup", h(f.jinak) ? "podle receptu, jinak: " + h(f.jinak) : "podle receptu"],
+      ["Líbilo se", h(f.libilo)], ["Nelíbilo se", h(f.nelibilo)], ["Příště", h(f.priste)]];
+    vystup.value = "Zapiš pokus do coffee-log podle AGENTS.md:\n" + radky.map(([n, x]) => `${n}: ${x || "neuvedeno"}`).join("\n");
+    zprava.textContent = "";
+  }
+  okno.addEventListener("input", e => { if (e.target !== vystup) obnov(); });
+
+  const kopirovat = el("button", "hlavni", t.kopirovat), zavrit = el("button", "vedlejsi", t.zavrit);
+  kopirovat.onclick = async () => {
+    try { await navigator.clipboard.writeText(vystup.value); zprava.textContent = t.zkopirovano; hotovo(); }
+    catch { vystup.focus(); vystup.select(); zprava.textContent = t.nezkopirovano; }
+  };
+  zavrit.onclick = () => okno.close();
+  let sdilet = "";
+  if (navigator.share) {
+    sdilet = el("button", "vedlejsi", t.sdilet);
+    sdilet.onclick = () => navigator.share({ text: vystup.value }).then(hotovo, () => {});
+  }
+  okno.append(nadpis, el("p", "stav", `${text(r, "nazev")}, ${METODY[r.metoda]}, ${t.porce[r.porce]}`), el("p", "stav", t.predvyplneno),
+    skupina(t.hodnoceni, el("div", "vyber znamkovani", ...hvezdicky, pulka), napoveda),
+    skupina(t.jaka, el("div", "vyber chute", ...chute)),
+    pole(t.kava, f.kava), poleJina,
+    el("div", "dvojice", pole(t.mleti, f.mleti), pole(t.kliky, f.kliky), pole(t.teplota + " (°C)", f.teplota), pole(t.datum, f.datum),
+      pole(t.kavaG, f.kavaG), pole(t.vodaG, f.vodaG)),
+    pole(t.coLibilo, f.libilo), pole(t.coNelibilo, f.nelibilo), pole(t.coPriste, f.priste), pole(t.jinak, f.jinak),
+    pole(t.proAgenta, vystup), el("div", "akce", kopirovat, sdilet, zavrit), zprava);
+  okno.querySelectorAll("button").forEach(b => { b.type = "button"; });
+  obnov();
+  return okno;
 }
 function prepinac(trida, popis, klic, moznosti) {
   const d = el("div", trida);

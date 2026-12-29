@@ -1,4 +1,6 @@
-# Kávový deník
+# Coffee Log
+
+Můj kávový deník, stránka: https://kafcoo.github.io/coffee-log/
 
 Mlýnek Timemore C5 Pro. Přehled se generuje z [pokusy.csv](pokusy.csv) a [recepty.json](recepty.json).
 
