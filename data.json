@@ -1,26 +1,186 @@
 {
- "min_hodnoceni": 3,
+ "nazvy": {
+  "zaklad-1": "Základ",
+  "50-50": "50/50",
+  "v60-dva-bloomy": "V60 se dvěma bloomy",
+  "zaklad-2": "Základ",
+  "500-ml": "500 ml"
+ },
  "recepty": {
   "1": [
    {
+    "id": "zaklad-1",
+    "porce": 1,
+    "stav": "osvedceny",
+    "nazev": "Základ",
+    "nazev_en": "Basic",
     "kava_g": "15",
     "voda_g": "240",
-    "mleti": "16",
+    "mleti": "15",
     "teplota_c": "90",
-    "otevreno": "2:00",
-    "overeno": false,
-    "hodnocenych": 0
+    "celkem": "",
+    "kroky": [
+     {
+      "cas": "0:00",
+      "ventil": "zavreno",
+      "co": "Nalij 240 g vody a nech louhovat",
+      "co_en": "Pour 240 g of water and let it steep"
+     },
+     {
+      "cas": "2:00",
+      "ventil": "otevreno",
+      "co": "Otevři a nech protéct",
+      "co_en": "Open and let it drain"
+     }
+    ],
+    "poznamka": "Jednoduchý a funguje velmi dobře. S mletím 16 vyšla Sakura vodová, proto 15.",
+    "poznamka_en": "Simple and works very well. Sakura came out watery at grind 16, so use 15.",
+    "zdroj": "",
+    "zdroj_en": "",
+    "hodnocenych": 0,
+    "prumer": null
+   },
+   {
+    "id": "50-50",
+    "porce": 1,
+    "stav": "vyzkouset",
+    "nazev": "50/50",
+    "nazev_en": "50/50",
+    "kava_g": "15",
+    "voda_g": "250",
+    "mleti": "13",
+    "teplota_c": "91–92",
+    "celkem": "2:30–3:00",
+    "kroky": [
+     {
+      "cas": "0:00",
+      "ventil": "otevreno",
+      "co": "Během 20–25 sekund plynule nalij 125 g vody",
+      "co_en": "Pour 125 g of water steadily over 20–25 seconds"
+     },
+     {
+      "cas": "0:45",
+      "ventil": "zavreno",
+      "co": "Zavři, dolij do 250 g a nech louhovat",
+      "co_en": "Close, top up to 250 g and let it steep"
+     },
+     {
+      "cas": "2:00",
+      "ventil": "otevreno",
+      "co": "Otevři a nech protéct",
+      "co_en": "Open and let it drain"
+     }
+    ],
+    "poznamka": "",
+    "poznamka_en": "",
+    "zdroj": "The Coffee Chronicler, upraveno s ChatGPT",
+    "zdroj_en": "The Coffee Chronicler, adapted with ChatGPT",
+    "hodnocenych": 0,
+    "prumer": null
+   },
+   {
+    "id": "v60-dva-bloomy",
+    "porce": 1,
+    "stav": "neuplny",
+    "nazev": "V60 se dvěma bloomy",
+    "nazev_en": "Double bloom V60",
+    "kava_g": "",
+    "voda_g": "",
+    "mleti": "",
+    "teplota_c": "",
+    "celkem": "",
+    "kroky": [
+     {
+      "cas": "",
+      "ventil": "",
+      "co": "První bloom, asi 90 g vody",
+      "co_en": "First bloom, about 90 g of water"
+     },
+     {
+      "cas": "",
+      "ventil": "",
+      "co": "Druhý bloom, asi dalších 90 g vody",
+      "co_en": "Second bloom, about another 90 g of water"
+     },
+     {
+      "cas": "",
+      "ventil": "",
+      "co": "Dolij zbytek vody",
+      "co_en": "Pour the rest of the water"
+     }
+    ],
+    "poznamka": "Velmi chutnal, s obyčejnou konvicí. S husím krkem zatím nevyzkoušený. Gramy bloomů jsou po paměti, zbytek je potřeba dohledat ve videu.",
+    "poznamka_en": "Tasted very good, brewed with a regular kettle. Not tried with a gooseneck yet. Bloom weights are from memory, the rest needs checking in the video.",
+    "zdroj": "YouTube, název asi „The Most Foolproof V60 Recipe“",
+    "zdroj_en": "YouTube, title probably “The Most Foolproof V60 Recipe”",
+    "hodnocenych": 0,
+    "prumer": null
    }
   ],
   "2": [
    {
+    "id": "500-ml",
+    "porce": 2,
+    "stav": "vyzkouset",
+    "nazev": "500 ml",
+    "nazev_en": "500 ml",
+    "kava_g": "33",
+    "voda_g": "560",
+    "mleti": "14",
+    "teplota_c": "92",
+    "celkem": "3:00–4:00",
+    "kroky": [
+     {
+      "cas": "0:00",
+      "ventil": "otevreno",
+      "co": "Během 40–45 sekund pomalu nalij 280 g vody",
+      "co_en": "Pour 280 g of water slowly over 40–45 seconds"
+     },
+     {
+      "cas": "1:00",
+      "ventil": "zavreno",
+      "co": "Až první voda skoro proteče, zavři, dolij do 560 g a nech louhovat",
+      "co_en": "Once the first water has almost drained, close, top up to 560 g and let it steep"
+     },
+     {
+      "cas": "2:30",
+      "ventil": "otevreno",
+      "co": "Otevři a nech protéct",
+      "co_en": "Open and let it drain"
+     }
+    ],
+    "poznamka": "Do zavřeného Switche se dolévá 280 g, potřebuje velikost 03.",
+    "poznamka_en": "You pour 280 g into the closed Switch, so it needs size 03.",
+    "zdroj": "The Coffee Chronicler, upraveno s ChatGPT",
+    "zdroj_en": "The Coffee Chronicler, adapted with ChatGPT",
+    "hodnocenych": 0,
+    "prumer": null
+   },
+   {
+    "id": "zaklad-2",
+    "porce": 2,
+    "stav": "neuplny",
+    "nazev": "Základ",
+    "nazev_en": "Basic",
     "kava_g": "30",
     "voda_g": "480",
     "mleti": "17",
     "teplota_c": "90",
-    "otevreno": "2:00",
-    "overeno": false,
-    "hodnocenych": 0
+    "celkem": "",
+    "kroky": [
+     {
+      "cas": "2:00",
+      "ventil": "otevreno",
+      "co": "Otevři a nech protéct",
+      "co_en": "Open and let it drain"
+     }
+    ],
+    "poznamka": "Pozor, 480 g se do zavřeného Switche najednou nevejde (velikost 03 má 360 ml). Chybí, jak vodu rozdělit.",
+    "poznamka_en": "Careful, 480 g does not fit into a closed Switch at once (size 03 holds 360 ml). How to split the water is still missing.",
+    "zdroj": "",
+    "zdroj_en": "",
+    "hodnocenych": 0,
+    "prumer": null
    }
   ]
  },
@@ -29,6 +189,7 @@
    "datum": "2026-12-16",
    "kava": "Sakura (Kopi Bean)",
    "porce": "1",
+   "recept": "zaklad-1",
    "kava_g": "15",
    "voda_g": "240",
    "mleti": "16",

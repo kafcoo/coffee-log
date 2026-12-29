@@ -9,13 +9,13 @@
 <style>
 :root {
   --sklo: #e6eeee; --list: #f8fbfb; --text: #1d3236; --tlumeny: #4d666b;
-  --kava: #7a3f1d; --proud: #c98f55; --tresen: #a8203c; --linka: #bccdce;
+  --kava: #7a3f1d; --protek: #dcb68c; --tresen: #a8203c; --linka: #bccdce;
   font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
   color: var(--text); background: var(--sklo); line-height: 1.45;
 }
 @media (prefers-color-scheme: dark) {
   :root { --sklo: #14272b; --list: #1c3439; --text: #e3eeee; --tlumeny: #9fb8bb;
-    --kava: #b8703f; --proud: #dcae7c; --tresen: #ff8a9c; --linka: #365258; }
+    --kava: #b8703f; --protek: #735433; --tresen: #ff8a9c; --linka: #365258; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -33,20 +33,31 @@ button:focus-visible { outline: 3px solid var(--tresen); outline-offset: 2px; bo
 .porce { margin: 1.4rem 0 0; gap: 1.4rem; }
 .porce button { font-size: 1.6rem; font-weight: 700; padding: 0; color: var(--tlumeny); border-bottom: 4px solid transparent; }
 .porce button[aria-pressed=true] { color: var(--text); border-color: var(--kava); }
-.recept { padding: 1.3rem 0 .4rem; }
-.recept + .recept { border-top: 1px solid var(--linka); margin-top: 1.4rem; }
+.recept { border-bottom: 1px solid var(--linka); }
+.recept[open] { padding-bottom: 1.4rem; }
+summary { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; padding: .9rem 2rem .9rem 0; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: .3rem; top: 1.25rem; width: .55rem; height: .55rem; border: solid var(--tlumeny); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.recept[open] summary::after { transform: rotate(-135deg); }
+summary h2 { font-size: 1.35rem; margin: 0; }
+summary:focus-visible { outline: 3px solid var(--tresen); outline-offset: 2px; border-radius: 6px; }
+.hvezdy { color: var(--tresen); font-weight: 700; white-space: nowrap; }
+.kroky { list-style: none; margin: 1.2rem 0 0; padding: 0; }
+.kroky li { display: flex; gap: .9rem; padding: .3rem 0; }
+.kroky b { min-width: 2.6rem; font-variant-numeric: tabular-nums; }
+.poznamka { margin-top: .9rem; } .zdroj { margin-top: .5rem; color: var(--tlumeny); font-size: .92rem; }
 .stav { color: var(--tlumeny); }
-.stav b { color: var(--tresen); }
 .pomer { font-size: clamp(2.6rem, 13vw, 4.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; margin: .35rem 0; }
 .nastaveni { font-size: 1.2rem; }
-/* Průběh přípravy: zavřený Switch se louhuje, po otevření protéká. */
-.prubeh { display: flex; height: 3.1rem; margin-top: 1.2rem; border-radius: 0 1.6rem 1.6rem 0; overflow: hidden; }
-.prubeh span { display: flex; align-items: center; padding: 0 .9rem; font-weight: 600; min-width: 0; }
-.louh { background: var(--kava); color: #fff; flex: 2; }
-.protek { background: linear-gradient(90deg, var(--proud), transparent); color: var(--text); flex: 1.3; border-left: 4px solid var(--tresen); }
-@media (prefers-color-scheme: dark) { .louh { background: #8a4c25; } .protek { background: linear-gradient(90deg, #8d6235, transparent); } }
-.casy { display: flex; color: var(--tlumeny); font-variant-numeric: tabular-nums; margin-top: .3rem; }
-.casy span:first-child { flex: 2; } .casy span:last-child { flex: 1.3; color: var(--tresen); font-weight: 700; }
+/* Průběh přípravy: úseky s otevřeným a zavřeným ventilem, šířka podle času. */
+.prubeh { display: flex; margin-top: 1.2rem; }
+.usek { min-width: 0; font-variant-numeric: tabular-nums; }
+.usek span { display: flex; align-items: center; height: 3rem; padding: 0 .6rem; font-weight: 600; overflow: hidden; }
+.zavreno span { background: #7a3f1d; color: #fff; }
+.otevreno span { background: var(--protek); color: var(--text); }
+.usek + .usek span { border-left: 4px solid var(--tresen); }
+.usek:last-child span { border-radius: 0 1.5rem 1.5rem 0; }
+.usek small { display: block; font-size: 1rem; margin-top: .3rem; color: var(--tlumeny); }
 .priste { background: var(--list); border-left: 6px solid var(--tresen); padding: 1rem 1.1rem; margin-top: 2.2rem; }
 .priste strong { display: block; font-size: 1.3rem; }
 .pokus { padding: 1.1rem 0; border-top: 1px solid var(--linka); }
@@ -70,16 +81,14 @@ dt { color: var(--tlumeny); } dd { margin: 0; }
 </div>
 <script>
 const T = {
-  cs: { titul: "Kávový deník", porce: { 1: "1 porce", 2: "2 porce" }, vychozi: "Neověřený výchozí recept.",
-    malo: (n, m) => `Ohodnocené pokusy: ${n}\u00a0z\u00a0${m}.`, prumer: (z, n) => `Průměr ${z}/10, počet pokusů: ${n}.`,
-    voda: "voda", mleti: "Mletí", na: "na Timemore C5 Pro", louh: "Zavřený, louhuje se", protek: "Protéká",
-    otevrit: "otevřít", priste: "Příště", pokusy: "Pokusy", bez: "bez hodnocení", otevreno: "otevřeno", celkem: "celkem",
+  cs: { titul: "Kávový deník", porce: { 1: "1 porce", 2: "2 porce" }, osvedceny: "osvědčený", vyzkouset: "neověřený", neuplny: "chybí údaje", ze5: "z 5", zdroj: "Zdroj", recept: "recept",
+    voda: "voda", mleti: "Mletí", na: "na Timemore C5 Pro", zavreno: "Zavřeno", otevrenoVentil: "Otevřeno",
+    priste: "Příště", pokusy: "Pokusy", bez: "bez hodnocení", otevreno: "otevřeno", celkem: "celkem",
     cca: "cca ", chut: "Chuť", libilo: "Líbilo se", nelibilo: "Nelíbilo se", zmena: "Příště",
     chyba: "Data se nenačetla. Zkontroluj připojení a načti stránku znovu." },
-  en: { titul: "Coffee log", porce: { 1: "1 cup", 2: "2 cups" }, vychozi: "Untested starting recipe.",
-    malo: (n, m) => `Rated brews: ${n}\u00a0of\u00a0${m}.`, prumer: (z, n) => `Average ${z}/10, brews: ${n}.`,
-    voda: "water", mleti: "Grind", na: "on Timemore C5 Pro", louh: "Closed, steeping", protek: "Draining",
-    otevrit: "open", priste: "Next time", pokusy: "Brews", bez: "not rated", otevreno: "opened", celkem: "total",
+  en: { titul: "Coffee log", porce: { 1: "1 cup", 2: "2 cups" }, osvedceny: "works well", vyzkouset: "untested", neuplny: "details missing", ze5: "out of 5", zdroj: "Source", recept: "recipe",
+    voda: "water", mleti: "Grind", na: "on Timemore C5 Pro", zavreno: "Closed", otevrenoVentil: "Open",
+    priste: "Next time", pokusy: "Brews", bez: "not rated", otevreno: "opened", celkem: "total",
     cca: "about ", chut: "Taste", libilo: "Liked", nelibilo: "Disliked", zmena: "Next time",
     chyba: "The data did not load. Check your connection and reload the page." },
 };
@@ -101,17 +110,45 @@ const teplota = x => cislo(x).replace("~", T[jazyk].cca) + "\u00a0°C";
 const datum = d => new Date(d + "T12:00").toLocaleDateString(jazyk === "cs" ? "cs-CZ" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 const text = (p, k) => p[jazyk === "en" ? k + "_en" : k];
 
-function recept(r) {
-  const t = T[jazyk];
-  const stav = r.overeno
-    ? el("p", "stav", t.prumer(cislo(r.prumer), r.pokusu) + " " + r.kavy.join(", "))
-    : el("p", "stav", el("b", "", t.vychozi), " " + t.malo(r.hodnocenych, data.min_hodnoceni));
-  return el("article", "recept", stav,
-    el("p", "pomer", `${cislo(r.kava_g)} g / ${cislo(r.voda_g)} g`),
-    el("p", "nastaveni", `${t.mleti} ${cislo(r.mleti)} ${t.na}, ${t.voda} ${teplota(r.teplota_c)}`),
-    el("div", "prubeh", el("span", "louh", t.louh), el("span", "protek", t.protek)),
-    el("div", "casy", el("span", "", "0:00"), el("span", "", `${r.otevreno} ${t.otevrit}`)));
+function hvezdy(x) {
+  const e = el("span", "hvezdy", "★".repeat(Math.floor(x)) + (x % 1 >= .5 ? "½" : ""));
+  e.setAttribute("role", "img");
+  e.setAttribute("aria-label", `${cislo(x)} ${T[jazyk].ze5}`);
+  return e;
 }
+const vteriny = c => { const [m, s] = c.split(":").map(Number); return m * 60 + s; };
+
+function prubeh(r) {
+  if (!r.kroky.length || r.kroky[0].cas !== "0:00" || r.kroky.some(k => !k.cas || !k.ventil)) return "";
+  const casy = r.kroky.map(k => vteriny(k.cas));
+  // Bez známého konce dostane poslední úsek minutu.
+  const konec = r.celkem ? vteriny(r.celkem.split("–").pop()) : casy.at(-1) + 60;
+  const pruh = el("div", "prubeh");
+  r.kroky.forEach((k, i) => {
+    const u = el("div", "usek " + k.ventil, el("span", "", T[jazyk][k.ventil === "zavreno" ? "zavreno" : "otevrenoVentil"]), el("small", "", k.cas));
+    u.style.flex = `${(casy[i + 1] ?? konec) - casy[i]} 1 0`;
+    pruh.append(u);
+  });
+  return pruh;
+}
+function recept(r, i) {
+  const t = T[jazyk], uplny = r.kava_g && r.voda_g && r.mleti && r.teplota_c;
+  const seznam = el("ol", "kroky", ...r.kroky.map(k => el("li", "", k.cas ? el("b", "", k.cas) : "", el("span", "", text(k, "co")))));
+  const d = el("details", "recept",
+    el("summary", "", el("h2", "", text(r, "nazev")),
+      r.hodnocenych ? el("span", "stav", hvezdy(r.prumer), ` ${cislo(r.prumer)} (${r.hodnocenych}×)`) : el("span", "stav", t[r.stav])),
+    uplny ? el("p", "pomer", `${cislo(r.kava_g)} g / ${cislo(r.voda_g)} g`) : "",
+    uplny ? el("p", "nastaveni", `${t.mleti} ${cislo(r.mleti)} ${t.na}, ${t.voda} ${teplota(r.teplota_c)}` + (r.celkem ? `, ${t.celkem} ${r.celkem}` : "")) : "",
+    prubeh(r), seznam,
+    r.poznamka ? el("p", "poznamka", text(r, "poznamka")) : "",
+    r.zdroj ? el("p", "zdroj", `${t.zdroj}: ${text(r, "zdroj")}`) : "");
+  d.open = i === 0;
+  return d;
+}
+const nazevReceptu = p => {
+  const r = Object.values(data.recepty).flat().find(x => x.id === p.recept);
+  return r ? text(r, "nazev") : "";
+};
 function pokus(p) {
   const t = T[jazyk];
   const udaje = [p.kava_g && p.voda_g && `${cislo(p.kava_g)} g / ${cislo(p.voda_g)} g`,
@@ -122,8 +159,8 @@ function pokus(p) {
     if (text(p, k)) dl.append(el("dt", "", t[k]), el("dd", "", text(p, k)));
   return el("article", "pokus",
     el("div", "hlava", el("h3", "", p.kava),
-      el("span", p.hodnoceni ? "znamka" : "znamka bez", p.hodnoceni ? cislo(p.hodnoceni) + "/10" : t.bez)),
-    el("p", "stav", datum(p.datum)), el("p", "", udaje), dl);
+      el("span", p.hodnoceni ? "znamka" : "znamka bez", p.hodnoceni ? hvezdy(Number(p.hodnoceni)) : t.bez)),
+    el("p", "stav", datum(p.datum) + (nazevReceptu(p) && `, ${t.recept} ${nazevReceptu(p)}`)), el("p", "", udaje), dl);
 }
 function vykresli() {
   const t = T[jazyk], obsah = document.getElementById("obsah");

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zkontroluje pokusy.csv a vygeneruje z něj README.md a data.json."""
+"""Zkontroluje pokusy.csv a recepty.json a vygeneruje z nich README.md a data.json."""
 import csv
 import json
 import re
@@ -8,24 +8,55 @@ from datetime import date
 from pathlib import Path
 
 SLOZKA = Path(__file__).resolve().parent
-MIN_HODNOCENI = 3  # tolik ohodnocených pokusů je potřeba, než recepty nahradí výchozí
-VYCHOZI = {
-    1: {"kava_g": "15", "voda_g": "240", "mleti": "16", "teplota_c": "90", "otevreno": "2:00"},
-    2: {"kava_g": "30", "voda_g": "480", "mleti": "17", "teplota_c": "90", "otevreno": "2:00"},
-}
-PARAMETRY = list(VYCHOZI[1])
+MIN_HODNOCENI = 3  # od tolika ohodnocených pokusů (na počet porcí) řadí recepty hvězdičky
+STAVY = {"osvedceny": "osvědčený", "vyzkouset": "neověřený", "neuplny": "chybí údaje"}  # i pořadí bez hvězdiček
+PARAMETRY = ["kava_g", "voda_g", "mleti", "teplota_c"]
 TEXTY = ["chut", "libilo", "nelibilo", "zmena"]
-SLOUPCE = (["datum", "kava", "porce"] + PARAMETRY + ["celkem", "hodnoceni"]
+SLOUPCE = (["datum", "kava", "porce", "recept"] + PARAMETRY + ["otevreno", "celkem", "hodnoceni"]
            + TEXTY + [t + "_en" for t in TEXTY])
+POLE_RECEPTU = (["id", "porce", "stav", "nazev", "nazev_en"] + PARAMETRY
+                + ["celkem", "kroky", "poznamka", "poznamka_en", "zdroj", "zdroj_en"])
 CISLO = r"\d+(\.\d+)?"
+CAS = r"\d+:[0-5]\d"
 FORMATY = {
     "porce": r"[12]", "kava_g": CISLO, "voda_g": CISLO, "mleti": CISLO,
-    "teplota_c": "~?" + CISLO, "otevreno": r"\d+:[0-5]\d", "celkem": r"\d+:[0-5]\d",
-    "hodnoceni": r"([1-9](\.5)?|10)",
+    "teplota_c": f"~?{CISLO}(–{CISLO})?", "otevreno": CAS, "celkem": f"{CAS}(–{CAS})?",
+    "hodnoceni": r"([1-4](\.5)?|5)",
 }
 
 
-def nacti():
+def nacti_recepty():
+    recepty = json.loads((SLOZKA / "recepty.json").read_text(encoding="utf-8"))
+    chyby, videne = [], set()
+    for r in recepty:
+        kde = f"recept {r.get('id', '?')}"
+        if sorted(r) != sorted(POLE_RECEPTU):
+            chyby.append(f"{kde}: nesedí pole: {', '.join(sorted(set(r) ^ set(POLE_RECEPTU)))}")
+            continue
+        if r["id"] in videne:
+            chyby.append(f"{kde}: id je tam dvakrát")
+        videne.add(r["id"])
+        if r["porce"] not in (1, 2) or r["stav"] not in STAVY:
+            chyby.append(f"{kde}: porce má být 1 nebo 2 a stav jeden z: {', '.join(STAVY)}")
+        for pole in PARAMETRY + ["celkem"]:
+            if r[pole] and not re.fullmatch(FORMATY[pole], r[pole]):
+                chyby.append(f"{kde}: {pole} má špatný formát: „{r[pole]}“")
+        if r["stav"] != "neuplny" and not all(r[k] for k in PARAMETRY):
+            chyby.append(f"{kde}: chybí gramy, mletí nebo teplota, stav má být neuplny")
+        for t in ("nazev", "poznamka", "zdroj"):
+            if bool(r[t]) != bool(r[t + "_en"]):
+                chyby.append(f"{kde}: {t} a {t}_en musí být vyplněné obě, nebo žádné")
+        for k in r["kroky"]:
+            if not (k.get("co") and k.get("co_en")) or k.get("ventil") not in ("otevreno", "zavreno", "") \
+                    or not re.fullmatch(f"({CAS})?", k.get("cas", "?")):
+                chyby.append(f"{kde}: špatný krok: {k}")
+    if chyby:
+        sys.exit("Nic se nezměnilo, oprav recepty.json:\n- " + "\n- ".join(chyby))
+    return recepty
+
+
+def nacti_pokusy(recepty):
+    porce_receptu = {r["id"]: str(r["porce"]) for r in recepty}
     chyby, pokusy = [], []
     with open(SLOZKA / "pokusy.csv", encoding="utf-8", newline="") as f:
         ctecka = csv.DictReader(f)
@@ -48,6 +79,8 @@ def nacti():
             for s, vzor in FORMATY.items():
                 if r[s] and not re.fullmatch(vzor, r[s]):
                     chyby.append(f"{kde}: {s} má špatný formát: „{r[s]}“")
+            if r["recept"] and porce_receptu.get(r["recept"]) != r["porce"]:
+                chyby.append(f"{kde}: recept „{r['recept']}“ pro {r['porce']} porce v recepty.json není")
             for t in TEXTY:
                 if bool(r[t]) != bool(r[t + "_en"]):
                     chyby.append(f"{kde}: {t} a {t}_en musí být vyplněné obě, nebo žádné")
@@ -58,24 +91,18 @@ def nacti():
     return [r for _, r in sorted(enumerate(pokusy), key=lambda x: (x[1]["datum"], x[0]), reverse=True)]
 
 
-def recepty(pokusy, porce):
-    """Až dva nejlépe hodnocené recepty, nebo výchozí, když je málo dat."""
-    hodnocene = [p for p in pokusy if p["porce"] == str(porce) and p["hodnoceni"]
-                 and all(p[k] for k in PARAMETRY)]
-    if len(hodnocene) < MIN_HODNOCENI:
-        return [{**VYCHOZI[porce], "overeno": False, "hodnocenych": len(hodnocene)}]
-    skupiny = {}
-    for p in hodnocene:
-        klic = tuple(p[k].lstrip("~") for k in PARAMETRY)
-        skupiny.setdefault(klic, []).append(p)
-    vysledek = []
-    for klic, s in skupiny.items():
-        vysledek.append({
-            **dict(zip(PARAMETRY, klic)), "overeno": True, "pokusu": len(s),
-            "prumer": round(sum(float(p["hodnoceni"]) for p in s) / len(s), 1),
-            "kavy": sorted({p["kava"] for p in s}),
-        })
-    return sorted(vysledek, key=lambda v: (-v["prumer"], -v["pokusu"]))[:2]
+def serad(recepty, pokusy, porce):
+    """Recepty pro daný počet porcí i s průměrem hvězdiček, nejlepší první."""
+    vybrane = []
+    for r in recepty:
+        if r["porce"] == porce:
+            znamky = [float(p["hodnoceni"]) for p in pokusy if p["recept"] == r["id"] and p["hodnoceni"]]
+            prumer = round(sum(znamky) / len(znamky), 1) if znamky else None
+            vybrane.append({**r, "hodnocenych": len(znamky), "prumer": prumer})
+    podle_stavu = lambda r: list(STAVY).index(r["stav"])
+    if sum(r["hodnocenych"] for r in vybrane) < MIN_HODNOCENI:
+        return sorted(vybrane, key=podle_stavu)
+    return sorted(vybrane, key=lambda r: (-(r["prumer"] or 0), -r["hodnocenych"], podle_stavu(r)))
 
 
 def cz_datum(d):
@@ -84,24 +111,35 @@ def cz_datum(d):
 
 
 def cz(x):
-    return str(x).replace(".", ",").replace("|", "/")
+    return f"{x:g}".replace(".", ",") if isinstance(x, float) else str(x).replace(".", ",").replace("|", "/")
+
+
+def hvezdy(x):
+    return "★" * int(x) + ("½" if float(x) % 1 >= 0.5 else "") + f" ({cz(x)} z 5)"
+
+
+def stav_receptu(r):
+    if r["hodnocenych"]:
+        return f"{hvezdy(r['prumer'])}, hodnocení: {r['hodnocenych']}"
+    return STAVY[r["stav"]] + ", zatím bez hvězdiček"
 
 
 def readme(data):
     r = ["# Kávový deník", "",
-         "Hario Switch, mlýnek Timemore C5 Pro. Souhrn se generuje z [pokusy.csv](pokusy.csv).", ""]
+         "Hario Switch, mlýnek Timemore C5 Pro. Přehled se generuje z [pokusy.csv](pokusy.csv) a [recepty.json](recepty.json).", ""]
     for porce, nadpis in ((1, "1 porce"), (2, "2 porce")):
         r += [f"## {nadpis}", ""]
-        for i, x in enumerate(data["recepty"][str(porce)], 1):
-            if x["overeno"]:
-                n = x["pokusu"]
-                r.append(f"**{i}. místo: {cz(x['prumer'])}/10** ({n} {'pokus' if n == 1 else 'pokusy' if n < 5 else 'pokusů'}, "
-                         f"{', '.join(x['kavy'])})")
-            else:
-                r.append(f"**Výchozí recept, neověřený** (ohodnocené pokusy: {x['hodnocenych']} z {MIN_HODNOCENI})")
-            r += ["", f"- káva **{cz(x['kava_g'])} g**, voda **{cz(x['voda_g'])} g**",
-                  f"- mletí **{cz(x['mleti'])}**, voda **{cz(x['teplota_c'])} °C**",
-                  f"- otevřít ve **{x['otevreno']}**", ""]
+        serazene = data["recepty"][str(porce)]
+        for x in serazene[:2]:
+            r += [f"### {x['nazev']}", "", stav_receptu(x), ""]
+            if all(x[k] for k in PARAMETRY):
+                r += [f"**{cz(x['kava_g'])} g / {cz(x['voda_g'])} g, mletí {cz(x['mleti'])}, {cz(x['teplota_c'])} °C**", ""]
+            for k in x["kroky"]:
+                ventil = {"otevreno": " (otevřeno)", "zavreno": " (zavřeno)", "": ""}[k["ventil"]]
+                r.append(f"- {k['cas'] + ventil + ': ' if k['cas'] else ''}{k['co']}")
+            r += ["", x["poznamka"], ""] if x["poznamka"] else [""]
+        if serazene[2:]:
+            r += ["Další: " + "; ".join(f"{x['nazev']} ({stav_receptu(x)})" for x in serazene[2:]), ""]
     posledni = data["pokusy"][:5]
     for nadpis, pole in (("Co se povedlo", "libilo"), ("Co se nepovedlo", "nelibilo")):
         r += [f"## {nadpis}", ""]
@@ -109,7 +147,9 @@ def readme(data):
         r += (radky or ["Zatím nic."]) + [""]
     r += ["## Poslední pokusy", ""]
     for p in posledni:
-        hodn = f"{cz(p['hodnoceni'])}/10" if p["hodnoceni"] else "bez hodnocení"
+        hodn = hvezdy(float(p["hodnoceni"])) if p["hodnoceni"] else "bez hodnocení"
+        if p["recept"]:
+            hodn = f"recept {data['nazvy'][p['recept']]}, {hodn}"
         r += [f"**{cz_datum(p['datum'])}, {p['kava']}**, {hodn}  "]
         casti = [f"{cz(p['kava_g'])} g / {cz(p['voda_g'])} g" if p["kava_g"] and p["voda_g"] else "",
                  f"mletí {cz(p['mleti'])}" if p["mleti"] else "",
@@ -126,9 +166,10 @@ def readme(data):
 
 
 def main():
-    pokusy = nacti()
-    data = {"min_hodnoceni": MIN_HODNOCENI,
-            "recepty": {str(n): recepty(pokusy, n) for n in VYCHOZI}, "pokusy": pokusy}
+    recepty = nacti_recepty()
+    pokusy = nacti_pokusy(recepty)
+    data = {"nazvy": {r["id"]: r["nazev"] for r in recepty},
+            "recepty": {str(n): serad(recepty, pokusy, n) for n in (1, 2)}, "pokusy": pokusy}
     (SLOZKA / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (SLOZKA / "README.md").write_text(readme(data), encoding="utf-8")
     print(f"Hotovo. Počet pokusů: {len(pokusy)}. README.md a data.json jsou aktuální.")
